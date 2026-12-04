@@ -1,28 +1,35 @@
 ---
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { AUTHOR } from '../consts';
+import { CHROME, DISCLAIMER, homePath, type Lang, postPath, UI } from '../i18n';
+import type { Post } from '../lib/postPaths';
 import { readingTime } from '../readingTime';
 
 interface Props {
-	post: CollectionEntry<'blog'>;
+	post: Post;
+	lang?: Lang;
+	available?: Lang[];
 }
 
-const { post } = Astro.props;
+const { post, lang = 'en', available = ['en'] } = Astro.props;
 const { title, description, pubDate, updatedDate, heroImage, heroAlt, heroCredit, tags } = post.data;
+const ui = UI[lang];
+const disclaimer = lang === 'en' ? undefined : DISCLAIMER[lang];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={ui.htmlLang}>
 	<head>
 		<BaseHead title={title} description={description} image={heroImage} article />
+		{available.length > 1 &&
+			available.map((l) => <link rel="alternate" hreflang={UI[l].htmlLang} href={new URL(postPath(l, post.id), Astro.site)} />)}
 	</head>
 	<body>
-		<Header />
+		<Header lang={lang} />
 		<main>
 			<article>
 				<header class="wrap head">
@@ -32,15 +39,31 @@ const { title, description, pubDate, updatedDate, heroImage, heroAlt, heroCredit
 					<p class="byline">
 						<span class="author">{AUTHOR}</span>
 						<span>·</span>
-						<FormattedDate date={pubDate} />
+						<FormattedDate date={pubDate} locale={ui.dateLocale} />
 						<span>·</span>
-						<span>{readingTime(post.body)}</span>
+						<span>{readingTime(post.body, ui.minRead)}</span>
 						{updatedDate && (
 							<span class="updated">
-								· Updated <FormattedDate date={updatedDate} />
+								· {ui.updated} <FormattedDate date={updatedDate} locale={ui.dateLocale} />
 							</span>
 						)}
 					</p>
+					{available.length > 1 && (
+						<nav class="langs" aria-label={CHROME[lang].language}>
+							{available.map((l) =>
+								l === lang ? (
+									<span aria-current="page" title={UI[l].label}>{UI[l].short}</span>
+								) : (
+									<a href={postPath(l, post.id)} hreflang={UI[l].htmlLang} lang={UI[l].htmlLang} title={UI[l].label}>{UI[l].short}</a>
+								),
+							)}
+						</nav>
+					)}
+					{disclaimer && (
+						<p class="disclaimer">
+							{disclaimer.text} <a href={postPath('en', post.id)} hreflang="en">{disclaimer.link}</a>
+						</p>
+					)}
 				</header>
 				<figure class="wrap hero">
 					<Image src={heroImage} alt={heroAlt} width={1600} height={800} loading="eager" />
@@ -50,11 +73,11 @@ const { title, description, pubDate, updatedDate, heroImage, heroAlt, heroCredit
 					<slot />
 				</div>
 				<aside class="prose end">
-					<a href="/">← All posts</a>
+					<a href={homePath(lang)}>{ui.allPosts}</a>
 				</aside>
 			</article>
 		</main>
-		<Footer />
+		<Footer lang={lang} />
 	</body>
 </html>
 
@@ -88,6 +111,33 @@ const { title, description, pubDate, updatedDate, heroImage, heroAlt, heroCredit
 	.author {
 		color: var(--ink);
 		font-weight: 600;
+	}
+	.langs {
+		display: flex;
+		gap: 0.75rem;
+		margin: 1rem 0 0;
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0.05em;
+	}
+	.langs span {
+		color: var(--ink);
+	}
+	.langs a {
+		color: var(--muted);
+		text-decoration: none;
+	}
+	.langs a:hover {
+		color: var(--ink);
+	}
+	.disclaimer {
+		margin: 0.75rem 0 0;
+		font-size: 0.8rem;
+		font-style: italic;
+		color: var(--muted);
+	}
+	.disclaimer a {
+		color: inherit;
 	}
 	.hero {
 		margin-top: 2.5rem;

@@ -1,0 +1,197 @@
+---
+title: 'Kinlink: encontrando a mesma pessoa em diferentes programas de proteção social'
+description: 'Uma ferramenta de código aberto que cruza beneficiários entre programas, mesmo quando cada programa os registrou de forma diferente. Como funciona, como a testamos com registros sintéticos de Gana e o que os erros nos ensinaram.'
+pubDate: '2026-11-23'
+heroImage: '../../assets/blog/kinlink/stallholder.jpg'
+heroAlt: 'Uma mulher sorridente de vestido laranja segurando um celular em sua barraca de frutas'
+heroCredit: 'Foto de Ali Mkumbwa no <a href="https://unsplash.com/photos/5dFuO02OHh0">Unsplash</a>'
+tags: ['Código aberto', 'Engenharia']
+---
+
+import Figure from '../../components/Figure.astro';
+import pairView from '../../assets/blog/kinlink/pair-view.png';
+import reviewQueue from '../../assets/blog/kinlink/review-queue.png';
+import csvUpload from '../../assets/blog/kinlink/csv-upload.png';
+
+Uma família pode ser cadastrada por um programa de transferência de renda, um programa de alimentação escolar e uma ONG: três vezes, de três formas diferentes. Hoje apresentamos o **[Kinlink](https://github.com/teamscolah/kinlink)**, uma ferramenta de código aberto para exatamente esse problema. Ele lê os dados de cada programa onde já estão, descobre quais registros são da mesma pessoa, explica por quê e oferece aos revisores uma página para confirmar ou rejeitar cada correspondência.
+
+O Kinlink é de código aberto e funciona sozinho: qualquer programa, cadastro ou organização pode executá-lo com seus dados, com ou sem outras ferramentas por perto. Este post explica como ele funciona, como o testamos e quais erros nos ensinaram mais.
+
+## O problema, em três registros
+
+| Programa | Nome | Data de nascimento | Telefone | Vilarejo |
+|---|---|---|---|---|
+| Transferência de renda | Joyce Osei | 17/10/2009 | 0267380052 | Kakumdo |
+| Nutrição (ONG) | Osei Ama Joyce | 01-Jan-09 | 233267380052 | Kakumdo |
+| Alimentação escolar | JOYCE AMA OSEI | 2009-10-17 | +233 26 738 0052 | Kakumdo |
+
+Uma pessoa enxerga de imediato uma única menina. Um computador que compara textos enxerga três desconhecidas:
+- os nomes estão em ordem diferente, e dois deles incluem um nome do meio;
+- as datas estão escritas de três formas, e uma delas é o marcador de 1º de janeiro digitado quando a data real é desconhecida;
+- o número de telefone está escrito de três formas.
+
+Os dados reais são piores. O Excel transforma números de telefone em `2.33267E+11`, e anos com dois dígitos são ambíguos.
+
+## O que o Kinlink faz
+
+<Figure
+	src="/images/kinlink/pipeline.svg"
+	alt="Diagrama: fontes CSV, MySQL e MongoDB são lidas, cada campo é padronizado por tipo, pares candidatos são encontrados por bloqueio, os pares são pontuados com pesos de Fellegi–Sunter e depois são correspondidos automaticamente ou enviados à página de revisão"
+	caption="Ler, padronizar, bloquear, pontuar e só então decidir automaticamente quando a evidência é forte."
+	wide
+/>
+
+**Ele lê os dados onde estão.** Arquivos CSV, incluindo exportações do Excel com codificações estranhas e separadores de ponto e vírgula, além de MySQL e MongoDB. Ele apenas lê, e somente as colunas que você configurar.
+
+**Cada programa descreve seus próprios campos.** Dois programas nunca coletam exatamente os mesmos dados, então não há um esquema fixo. Um pequeno arquivo YAML lista os campos e dá um tipo a cada um:
+
+```yaml
+source:
+  type: mysql
+  url: ${REGISTRY_URL}        # secrets come from the environment
+  table: beneficiaries
+  id: beneficiary_id
+
+fields:
+  - name: name
+    type: person_name
+    from: [first_name, other_names, surname]
+    languages: [ak, ha, en]
+  - name: birth
+    type: birth_date
+    from: date_of_birth
+    formats: ["%d/%m/%Y", "%Y-%m-%d", "%d-%b-%y"]
+    age_column: age
+  - name: phone
+    type: phone
+    from: phone
+    country_code: "233"
+  - name: village
+    type: category
+    from: village
+```
+
+O tipo faz o trabalho:
+- **`person_name`** ignora a ordem das palavras, descarta títulos honoríficos como *Nana* e *Alhaji* e reduz grafias a um único nome a partir de tabelas por idioma: *Kweku/Kwaku*, *Kodwo/Kojo*, *Esi/Akosua*, *Muhammad/Mohammed*. Ele também reduz cada palavra a uma chave sonora, de modo que *Mensah* e *Mensa* coincidam.
+- **`birth_date`** lê vários formatos. Trata 1º de janeiro e datas que aparecem com frequência suspeita como "apenas o ano" e transforma uma idade estimada em ano de nascimento.
+- **`phone`** converte todos os formatos em número internacional e trata a notação científica do Excel como um número que perdeu seus dígitos.
+
+**Ele aprende os pesos a partir dos seus dados.** Para a pontuação, usamos o [Splink](https://github.com/moj-analytical-services/splink), a biblioteca de vinculação de registros do Ministério da Justiça do Reino Unido. Ela implementa o modelo de Fellegi–Sunter: para cada campo, aprende o quanto cada tipo de concordância diz sobre dois registros serem a mesma pessoa, usando maximização da esperança no próprio conjunto de dados. Se você adicionar um campo, não há nada para ajustar à mão. O ajuste por frequência de termos faz com que um nome comum, ou um telefone compartilhado por muitos registros, valha menos que um raro.
+
+**Ele explica tudo e deixa as pessoas decidirem os casos difíceis.** Pares acima de 0,99 são correspondidos automaticamente. Pares de 0,80 a 0,99 vão para uma página de revisão.
+
+<Figure
+	src={pairView}
+	alt="Visão de par do Kinlink: dois registros lado a lado com as diferenças destacadas, um gráfico de barras mostrando como cada campo alterou a pontuação e os botões Same person, Not the same e Unsure"
+	caption="Ordem dos nomes invertida, data de nascimento fictícia, dois formatos de telefone e até um erro de digitação no sexo, e os motivos estão na página."
+	wide
+/>
+
+## Testando sem os dados de ninguém
+
+Nunca colocaremos dados reais de beneficiários em um repositório público, por isso o Kinlink traz um gerador de **registros sintéticos de Gana**. Ser realista importava mais do que ser grande:
+
+- **Convenções de nomes reais.** Crianças akan e ewe recebem o nome do dia da semana em que nasceram: Kwame num sábado, Akosua num domingo. Nomes do norte seguem as grafias haussá e dagbani de nomes árabes. Nomes ga mantêm seus *Nii* e *Naa*.
+- **Famílias.** As famílias compartilham sobrenome, vilarejo e, na maioria das vezes, o telefone de quem cuida das crianças, que também aparece nos registros delas.
+- **Três programas, três hábitos.** Um escreve `17/10/2009` e `0267380052`, outro `2009-10-17` em maiúsculas com `+233 26 738 0052`, e outro `17-Oct-09` com números que o Excel às vezes estragou.
+- **Os erros de sempre.** Datas fictícias, idades estimadas, apelidos, grafias twi versus fante, erros de digitação, valores ausentes e troca de chip.
+
+Todo registro carrega o identificador verdadeiro da pessoa, então uma execução pode ser avaliada com exatidão. `kinlink generate`, `kinlink link` e `kinlink evaluate` fazem todo o ciclo em menos de um minuto.
+
+## Resultados
+
+Em 10.000 pessoas sintéticas, com 13.717 registros e 4.468 pares duplicados verdadeiros, a vinculação leva cerca de três segundos em um notebook:
+
+<Figure
+	src="/images/kinlink/results.svg"
+	alt="Gráfico de barras da revocação: correspondência exata por nome limpo e data de nascimento, 28,3% com 99,4% de precisão; correspondência automática do Kinlink, 82,2% com 95,2% de precisão; Kinlink com revisão, 91,5% com 78,9% de precisão antes da revisão"
+	caption="A referência já limpa os nomes e interpreta as datas; só não tolera nenhuma diferença."
+	wide
+/>
+
+| Método | Pares sinalizados | Precisão | Revocação |
+|---|---:|---:|---:|
+| Correspondência exata por nome limpo e data de nascimento | 1.273 | 99,4% | 28,3% |
+| Kinlink, correspondência automática (≥ 0,99) | 3.857 | 95,2% | 82,2% |
+| Kinlink, correspondência automática + revisão (≥ 0,80) | 5.186 | 78,9% | 91,5% |
+
+A abordagem cuidadosa com planilhas é precisa, mas encontra pouco mais de um quarto dos duplicados. O Kinlink encontra quatro em cada cinco sem que ninguém olhe, e nove em cada dez depois que um revisor analisa a faixa de incerteza.
+
+## Um milhão de registros em uma máquina pequena
+
+Os cadastros nacionais não têm 10.000 pessoas. Nossa primeira versão comparava os pares candidatos todos de uma vez, e 138.000 registros exigiam cerca de 10 GB de memória. Agora o Kinlink aceita um limite de memória (`memory_limit: 600MB` no arquivo do projeto, ou `--memory-limit`). Ele aprende o modelo uma única vez a partir de uma amostra de até 200.000 registros, depois divide os registros em partes que cabem na memória e compara cada parte, e cada par de partes, com o mesmo modelo. Os pares e as pontuações são exatamente os que uma execução única daria. Uma regra de bloqueio que geraria pares candidatos demais, como "um mesmo som de nome e o mesmo ano de nascimento" entre um milhão de pessoas, é estreitada com o vilarejo, a data de nascimento completa ou o nome inteiro, e a execução informa isso.
+
+O mesmo gerador sintético em quatro tamanhos, com limite de 600 MB, em um notebook:
+
+| Registros | Pares verdadeiros | Tempo | Precisão (corresp. automática) | Revocação (corresp. automática) | Com revisão: revocação |
+|---:|---:|---:|---:|---:|---:|
+| 1.374 | 456 | 1,1 s | 94,8% | 79,2% | 93,0% |
+| 13.717 | 4.468 | 2,7 s | 95,2% | 82,2% | 91,5% |
+| 137.972 | 45.978 | 12,2 s | 96,5% | 78,3% | 83,9% |
+| 1.007.926 | 336.482 | 141 s | 95,1% | 73,6% | 81,4% |
+
+A execução com um milhão de registros cabe em um contêiner de 1,5 GB: a vinculação em si atingiu o pico de 1,04 GB. A execução de 138.000 registros, que precisava de 10 GB, agora leva 12 segundos.
+
+A precisão se mantém em cerca de 95% em todos os tamanhos, mas a revocação cai à medida que a população cresce, e dedicamos algum tempo a entender o motivo. Não são as regras estreitadas: apenas 3% dos pares verdadeiros não chegam a nenhuma regra, tanto com 138.000 registros quanto com um milhão. A queda está nas pontuações. Em uma população de um milhão, muito mais pessoas diferentes compartilham um vilarejo, um ano de nascimento e um nome parecido, então dois registros que só concordam nesses pontos têm, com razão, menos chance de ser a mesma pessoa e ficam abaixo da linha de correspondência automática. O que os faz subir é mais evidência, como telefone, documento de identidade, data de nascimento completa ou dados da família, e não regras mais frouxas. Todos os números aqui vêm de `python benchmarks/run.py`, então você pode conferir.
+
+## O que os erros nos ensinaram
+
+Nossa primeira execução chegou a 92% de precisão e 70% de revocação. Estas são as mudanças que fizeram diferença, e cada uma foi uma lição sobre os *dados*, não um truque de modelagem.
+
+### Não aprenda como é uma correspondência a partir de telefones compartilhados
+
+A maximização da esperança precisa de um conjunto de pares candidatos para aprender. Nossa primeira versão treinava com pares que compartilhavam um número de telefone, e em famílias ganesas um telefone compartilhado geralmente significa *parente*, não *mesma pessoa*. O modelo concluiu que uma data de nascimento diferente quase não importava.
+
+Agora classificamos os conjuntos de treinamento. Pares que compartilham um documento de identidade vêm primeiro, depois pares que compartilham nome e ano de nascimento, e pares apenas de telefone por último. A revocação na correspondência automática foi de cerca de 70% para 81%, sem mudança na precisão.
+
+### Um telefone familiar compartilhado é uma evidência mais fraca que um telefone raro
+
+A maioria dos falsos positivos restantes eram duas pessoas da mesma família: um pai e um filho chamados Kwaku Frimpong, ou irmãs com o mesmo nome de dia. Elas compartilham sobrenome, vilarejo e telefone. O ajuste por frequência de termos em números de telefone e nomes completos, de modo que um número presente em seis registros valha menos que um número presente em um, elevou a precisão de cerca de 92% para cerca de 95%.
+
+### Verifique se seus dados sintéticos não estão mentindo para você
+
+Nosso gerador primeiro sorteava o nome em inglês de cada criança de forma independente, então irmãos muitas vezes recebiam nomes completos idênticos, o que os pais não fazem. Irmãos com o mesmo nome de dia acontecem, mas as famílias acrescentam um nome que os distingue. Corrigir o gerador tornou o teste mais realista. Isso não favoreceu o modelo: os casos difíceis que restam são reais.
+
+### Faça uma referência justa
+
+Nossa primeira referência comparava nomes e datas como texto bruto. Quase não encontrava nada, porque cada programa formata as datas de um jeito. Isso fez o Kinlink parecer ótimo e não nos ensinou nada. A referência na tabela limpa os nomes e interpreta as datas antes, que é o que um analista cuidadoso realmente faria.
+
+### O caso difícil é a família
+
+O modelo de Fellegi–Sunter supõe que os campos são independentes. Dentro de uma família, não são: o mesmo telefone, sobrenome e vilarejo chegam juntos. Os erros restantes são quase todos parentes, e caem na faixa de revisão, que é o lugar deles. Comparar campos correlacionados em conjunto é nossa próxima melhoria de precisão.
+
+## A página de revisão
+
+A página de revisão faz parte da ferramenta de código aberto, porque um motor de correspondência sem ela não serve de muito para um programa.
+
+<Figure
+	src={reviewQueue}
+	alt="Fila de revisão do Kinlink listando pares candidatos com suas pontuações e os motivos pelos quais cada campo concordou ou divergiu"
+	caption="A fila: maior pontuação primeiro, com o veredito de cada campo à vista."
+	wide
+/>
+
+Os revisores marcam um par como *Same person* (mesma pessoa), *Not the same* (não é a mesma) ou *Unsure* (em dúvida), com uma observação. Um par marcado como *Not the same* nunca é sinalizado de novo, e cada decisão registra quando foi tomada.
+
+Muitos programas não têm banco de dados algum, apenas planilhas mensais. Por isso, um administrador pode **enviar um CSV** pela página. O Kinlink detecta a codificação e o separador, informa as linhas que não conseguiu ler com o número de cada uma, mostra as primeiras linhas e pergunta qual coluna é qual. O arquivo do mês seguinte, com as mesmas colunas, não precisa de mapeamento.
+
+<Figure
+	src={csvUpload}
+	alt="Página de envio de CSV do Kinlink mostrando a codificação e o separador detectados, uma linha que não pôde ser lida, uma prévia das primeiras linhas e listas suspensas para associar as colunas do arquivo"
+	caption="Uma exportação do Excel com ponto e vírgula e nomes de colunas próprios, mapeada em um minuto."
+	wide
+/>
+
+## Próximos passos
+
+O README é explícito sobre os limites atuais do Kinlink. O que vem a seguir na lista:
+
+1. **Login e papéis** antes que a página chegue perto de uma rede. Hoje ela só escuta em localhost.
+2. **Execuções incrementais** que comparam apenas registros novos e alterados.
+3. **Vinculação de famílias,** correspondendo famílias inteiras além de pessoas.
+4. **Vinculação entre órgãos sem compartilhar dados pessoais,** usando codificações com filtros de Bloom com chave.
+5. **Comparações conjuntas** para campos correlacionados, como telefone e vilarejo.
+
+As contribuições mais valiosas não exigem nenhum conhecimento de Python. As regras de nomes do Kinlink são [YAML simples](https://github.com/teamscolah/kinlink/tree/main/src/kinlink/rules): títulos honoríficos e variantes de grafia por idioma. Já incluímos tabelas de akan (twi e fante), do norte de Gana e de inglês. Ewe, ga, dagbani, iorubá e suaíli melhorariam o Kinlink para milhões de pessoas, e cada um precisa da revisão de um falante nativo.
+
+O Kinlink está [no GitHub](https://github.com/teamscolah/kinlink) sob a licença Apache 2.0. Se você administra um cadastro, um programa ou um sistema de informação de gestão e esse problema soa familiar, [adoraríamos ouvir você](https://github.com/teamscolah).

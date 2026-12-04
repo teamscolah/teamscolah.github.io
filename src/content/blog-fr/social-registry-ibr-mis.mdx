@@ -1,0 +1,119 @@
+---
+title: 'Registres sociaux, registres de bénéficiaires et SIG de programme : trois systèmes, une même famille'
+description: 'Les appels d’offres demandent « un SIG » ou « un registre social » comme s’il s’agissait de la même chose. Ces systèmes répondent à des questions différentes sur des personnes différentes. Voici comment les distinguer, et comment Scolah Compass joue chacun de ces rôles.'
+pubDate: '2026-11-23'
+heroImage: '../../assets/blog/registries/team-planning-table.jpg'
+heroAlt: 'Cinq collègues en réunion de planification autour d’une table de conférence blanche'
+heroCredit: 'Photo de Ninthgrid sur <a href="https://unsplash.com/photos/AekHsx1SxXQ">Unsplash</a>'
+tags: ['Produit', 'Protection sociale']
+---
+
+import Figure from '../../components/Figure.astro';
+import household from '../../assets/blog/registries/household.png';
+import journey from '../../assets/blog/registries/journey.png';
+import programmes from '../../assets/blog/registries/programmes.png';
+
+Joyce Osei est enregistrée par un programme de transferts monétaires, un programme de nutrition d’une ONG et un dispositif de cantines scolaires : trois fois, de trois façons différentes. Qui est chargé de savoir que ces trois enregistrements concernent la même fillette ?
+
+La réponse honnête est que cela dépend du système dont on parle. Les spécialistes de la protection sociale parlent de **registre social**, de **registre intégré des bénéficiaires** et de **SIG de programme** (système d’information de gestion, ou MIS en anglais). Les appels d’offres demandent souvent l’un alors qu’ils pensent à l’autre, et les fournisseurs répondent souvent « oui » aux trois. Ce sont pourtant des systèmes différents, qui répondent à des questions différentes sur des groupes de personnes différents.
+
+## Trois questions, trois systèmes
+
+La référence la plus claire est le [*Sourcebook on the Foundations of Social Protection Delivery Systems*](https://openknowledge.worldbank.org/handle/10986/34044) de la Banque mondiale (Lindert et al., 2020). Il décrit une chaîne de mise en œuvre que tout programme suit sous une forme ou une autre : **évaluer** qui a besoin d’aide, **inscrire** les personnes éligibles, **fournir** les prestations et les services, et **gérer** chaque bénéficiaire dans la durée. Chacun des trois systèmes occupe une place différente sur cette chaîne.
+
+<Figure
+	src="/images/registries/delivery-chain.svg"
+	alt="Schéma : la chaîne de mise en œuvre comprend évaluer, inscrire, fournir, gérer. Le registre social couvre l’évaluation, le SIG de chaque programme couvre de l’inscription à la gestion, et le registre intégré des bénéficiaires lit l’ensemble des SIG de programme"
+	caption="Le registre social alimente les programmes, chaque programme exploite son propre SIG, et le registre des bénéficiaires lit l’ensemble de ces SIG."
+	wide
+/>
+
+| | Registre social | Registre intégré des bénéficiaires | SIG de programme |
+|---|---|---|---|
+| **La question** | Qui *pourrait* être éligible ? | Qui *reçoit* quoi, de quels programmes ? | Comment *ce* programme est-il mis en œuvre ? |
+| **Qui y figure** | Toutes les personnes enregistrées, y compris celles qui ne reçoivent rien | Les personnes inscrites à au moins un programme | Les bénéficiaires d’un seul programme |
+| **Fonctions principales** | Sensibilisation, enregistrement, données sur les ménages, évaluation des besoins | Chevauchements et lacunes entre programmes, coordination, rapports | Inscription, paiements, gestion de cas, sorties |
+| **Comment il échoue le plus souvent** | Les données deviennent obsolètes entre deux enquêtes | Chaque programme écrit les noms différemment, si bien que les chevauchements passent inaperçus | Chaque programme construit le sien, sans lien avec les autres |
+
+**Un registre social** concerne le potentiel. Il contient les informations sur les ménages qui se sont enregistrés, ou qui ont été enquêtés, que des programmes les inscrivent un jour ou non. Son principal résultat est une évaluation des besoins et des conditions de vie, souvent un score de test de ressources indirect (proxy means test), que les programmes utilisent pour décider de l’éligibilité. Un bon registre social sert plusieurs programmes à la fois.
+
+**Un SIG de programme** (le Sourcebook parle de système de gestion des opérations auprès des bénéficiaires) fait fonctionner un seul programme. Il enregistre qui a été inscrit et pourquoi, calcule ce qui est dû à chaque personne, envoie les paiements, suit les visites et les conditionnalités, et décide du moment où une personne quitte le programme. C’est là que les travailleurs sociaux et les responsables financiers passent leur journée.
+
+**Un registre intégré des bénéficiaires** lit l’ensemble des SIG de programme. Il répond à des questions qu’aucun programme ne peut traiter seul : cette famille reçoit-elle trois transferts alors que ses voisins n’en reçoivent aucun ? Quel montant a atteint ce district le trimestre dernier, tous programmes confondus ? Ses utilisateurs sont des coordinateurs, des planificateurs et des auditeurs plutôt que des agents de terrain.
+
+## Pourquoi les pays se retrouvent avec les trois, et des lacunes entre eux
+
+L’ordre dans lequel les choses se passent habituellement explique l’essentiel des difficultés.
+
+Les programmes viennent en premier, et chacun achète ou construit son propre SIG. Un programme de transferts monétaires financé par un bailleur obtient un système, le dispositif de cantines scolaires en obtient un autre, et une ONG fonctionne avec des tableurs. Chacun est raisonnable pris isolément.
+
+Le registre social vient souvent ensuite, sous la forme d’une enquête nationale. Il coûte cher à mener, donc il est répété tous les quelques années, et les ménages déménagent, s’agrandissent et changent entre-temps. Les programmes qui s’appuient dessus inscrivent des personnes sur la base de situations dépassées.
+
+Le registre des bénéficiaires est généralement construit en dernier, pour relier les systèmes des programmes entre eux. C’est là qu’il rencontre Joyce. Chaque programme a écrit son nom, sa date de naissance et son numéro de téléphone à sa manière, si bien qu’une simple jointure rate les chevauchements qu’elle devait trouver. Le registre ne vaut que ce que vaut son appariement.
+
+## Comment Scolah Compass joue chaque rôle
+
+[Scolah Compass](https://compass.scolah.com) est un logiciel de gestion de cas et de registre pour les programmes de protection sociale. Nous l’avons conçu pour qu’un seul système puisse jouer les trois rôles, tout en gardant le travail de chacun séparé.
+
+### En tant que registre social
+
+- **Enregistrement sur tous les canaux.** Des formulaires de candidature configurables sur le web, sur l’application mobile (qui fonctionne hors ligne et se synchronise ensuite), et par USSD et WhatsApp pour les personnes sans smartphone.
+- **Des ménages, pas seulement des individus.** Les personnes sont regroupées en ménages sous un chef de ménage, avec des champs au niveau du ménage.
+- **Évaluation des besoins.** Les formules de test de ressources indirect sont paramétrées par programme. Les scores sont conservés avec le dossier, et les ménages peuvent être réévalués lorsque leur situation change, sans attendre le prochain cycle d’enquête.
+- **Zones.** Les dossiers sont rattachés à une arborescence de régions, de districts et de communautés, et le personnel peut être limité aux zones dans lesquelles il travaille.
+- **Registres existants comme source.** Lorsqu’un registre national existe déjà, Compass peut l’interroger et en importer des personnes et des ménages grâce au standard de recherche de la [Digital Convergence Initiative](https://spdci.org/), au lieu de les enregistrer à nouveau.
+
+<Figure
+	src={household}
+	alt="Page ménage dans Compass : ménage HH-8F3CEE0A, dirigé par Hawa Mahama, avec six membres, leur lien avec le chef de ménage et leurs dates de naissance"
+	caption="Un ménage dans Compass : son chef, ses membres, ses enfants et sa zone. Données de test générées."
+/>
+
+### En tant que SIG de programme
+
+- **Programmes et inscription.** Les candidats passent de l’examen à l’inscription, avec des étapes d’approbation où une personne effectue une modification et une autre l’approuve.
+- **Paiements.** Décaissements unitaires et en masse, cycles de paiement, distributions en nature, et intégrations de mobile money et de banques. Les paiements en masse utilisent des filtres typés, et un filtre portant sur un champ inexistant est refusé plutôt qu’ignoré. L’ignorer reviendrait à payer tout le monde.
+- **Preuve de vie** avant la poursuite des paiements.
+- **Gestion de cas.** Cas, visites de terrain avec GPS, évaluations, interventions et notes.
+- **Sorties.** Règles de sortie du programme et sorties de ménages.
+- **Une chronologie pour chaque personne.** Un parcours en ajout seul consigne chaque enregistrement, score, inscription, paiement et visite, avec l’auteur et la date.
+
+<Figure
+	src={journey}
+	alt="Parcours de la bénéficiaire Hawa Mahama dans Compass : enregistrée, inscrite au Household Cash Transfer, intégrée à un ménage, ménage déplacé, décaissement de 300 GHS créé"
+	caption="Le parcours d’une personne, de l’enregistrement à l’inscription puis au paiement, avec l’auteur de chaque étape. Données de test générées."
+/>
+
+### En tant que registre intégré des bénéficiaires
+
+- **Une personne, plusieurs programmes.** Un bénéficiaire peut être inscrit à plusieurs programmes à la fois, chacun avec son propre statut, de sorte que les chevauchements se voient sur le dossier au lieu d’être découverts lors d’un audit.
+- **Données issues d’autres systèmes.** Les programmes continuent d’exploiter leurs propres systèmes, et [Compass Exchange](https://docs.scolah.com/fr/exchange/) fait entrer leurs données grâce à des connecteurs pour des bases de données comme SQL Server, des dépôts de fichiers par FTP et le format CSV.
+- **Un appariement qui résiste aux données imparfaites.** C’est la tâche pour laquelle [Kinlink](https://github.com/teamscolah/kinlink) a été conçu : il attribue un score à chaque paire candidate, explique les éléments de preuve, et envoie les paires incertaines à une personne pour qu’elle les confirme ou les rejette. Kinlink est open source et fonctionne de manière autonome, il est donc utile même là où Compass ne l’est pas.
+- **Rapports transversaux aux programmes.** Les indicateurs et les rapports peuvent compter les bénéficiaires, les paiements et les visites dans tous les programmes gérés par une agence, par zone et dans le temps.
+- **Partage.** D’autres systèmes peuvent lire les données de Compass via son API publique, avec des clés limitées aux données dont ils ont besoin.
+
+<Figure
+	src={programmes}
+	alt="Liste des programmes dans Compass : Household Cash Transfer, Flood Relief Response 2025, Women's Seed Capital, Child Protection Response et Cash Plus Livelihoods, avec statut et dates"
+	caption="Tous les programmes qu’une agence exploite, au même endroit. Données de test générées."
+/>
+
+## Ce que change un seul système
+
+Jouer les trois rôles au même endroit supprime les transferts de relais où se glissent la plupart des erreurs.
+
+- Une personne enregistrée devient bénéficiaire sans que personne ait à la ressaisir, il n’y a donc pas de seconde orthographe de son nom à apparier plus tard.
+- Son score de test de ressources indirect, son inscription et ses paiements figurent sur une même chronologie. Un examinateur peut voir pourquoi une personne a été inscrite à côté de ce qu’elle a reçu.
+- Les contrôles de chevauchement ont lieu au moment de l’inscription d’une personne, et non des mois plus tard, lorsque le registre des bénéficiaires lance son rapprochement.
+
+Les rôles restent toutefois distincts. Un agent d’enregistrement, un responsable des paiements et un planificateur voient des écrans différents, avec des permissions et des rapports différents. Un seul système ne signifie pas un seul métier.
+
+## Quand Compass ne devrait pas jouer les trois rôles
+
+De nombreux pays disposent déjà d’un registre social national, ou d’un SIG de programme qui fonctionne bien. Remplacer un système qui fonctionne pour mettre un schéma au propre vaut rarement la perturbation.
+
+Dans ce cas, Compass prend les rôles qui manquent. Il peut être le SIG d’un nouveau programme, en inscrivant des personnes identifiées grâce au registre national. Il peut se placer à côté des SIG existants en tant que registre des bénéficiaires, en récupérant leurs données via Exchange et en les appariant avec Kinlink. Ou il peut fonctionner en parallèle du registre national et lui renvoyer ce qu’il apprend, via son API.
+
+## Nous contacter
+
+Si vous définissez le périmètre d’un registre ou d’un SIG, ou si vous rédigez l’appel d’offres correspondant, [nous serons heureux d’en discuter avec vous](mailto:compass@scolah.com), même si la réponse est un autre système que le nôtre. [La façon dont Kinlink apparie les enregistrements](/fr/blog/kinlink/) est expliquée en détail, et la [documentation de Compass](https://docs.scolah.com/fr/compass/) couvre chacune des fonctionnalités ci-dessus.

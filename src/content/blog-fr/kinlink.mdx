@@ -1,0 +1,197 @@
+---
+title: 'Kinlink : retrouver une même personne dans plusieurs programmes de protection sociale'
+description: 'Un outil open source qui rapproche les bénéficiaires d’un programme à l’autre, même lorsque chaque programme les a consignés différemment. Son fonctionnement, la façon dont nous l’avons testé sur des dossiers ghanéens synthétiques, et ce que les erreurs nous ont appris.'
+pubDate: '2026-11-23'
+heroImage: '../../assets/blog/kinlink/stallholder.jpg'
+heroAlt: 'Une femme souriante vêtue d’une robe orange tient un téléphone portable devant son étal de fruits'
+heroCredit: 'Photo de Ali Mkumbwa sur <a href="https://unsplash.com/photos/5dFuO02OHh0">Unsplash</a>'
+tags: ['Open source', 'Ingénierie']
+---
+
+import Figure from '../../components/Figure.astro';
+import pairView from '../../assets/blog/kinlink/pair-view.png';
+import reviewQueue from '../../assets/blog/kinlink/review-queue.png';
+import csvUpload from '../../assets/blog/kinlink/csv-upload.png';
+
+Un même ménage peut être enregistré par un programme de transferts monétaires, un programme d’alimentation scolaire et une ONG : trois fois, de trois façons différentes. Nous présentons aujourd’hui **[Kinlink](https://github.com/teamscolah/kinlink)**, un outil open source conçu pour résoudre précisément ce problème. Il lit les données de chaque programme là où elles se trouvent, détermine quels dossiers correspondent à la même personne, explique pourquoi, et offre aux réviseurs une page pour confirmer ou rejeter chaque rapprochement.
+
+Kinlink est open source et fonctionne de manière autonome : tout programme, registre ou organisation peut l’exécuter sur ses données, avec ou sans autres outils autour. Cet article explique son fonctionnement, la façon dont nous l’avons testé, et les erreurs dont nous avons le plus appris.
+
+## Le problème, en trois dossiers
+
+| Programme | Nom | Date de naissance | Téléphone | Village |
+|---|---|---|---|---|
+| Transfert monétaire | Joyce Osei | 17/10/2009 | 0267380052 | Kakumdo |
+| Nutrition (ONG) | Osei Ama Joyce | 01-Jan-09 | 233267380052 | Kakumdo |
+| Alimentation scolaire | JOYCE AMA OSEI | 2009-10-17 | +233 26 738 0052 | Kakumdo |
+
+Un humain voit tout de suite une seule fillette. Un ordinateur qui compare des chaînes de caractères voit trois inconnues :
+- l’ordre des noms diffère, et deux d’entre eux comportent un deuxième prénom ;
+- les dates sont écrites de trois façons, et l’une est la valeur fictive du 1er janvier saisie quand la vraie date est inconnue ;
+- le numéro de téléphone est écrit de trois façons.
+
+Les données réelles sont pires. Excel transforme les numéros de téléphone en `2.33267E+11`, et les années à deux chiffres sont ambiguës.
+
+## Ce que fait Kinlink
+
+<Figure
+	src="/images/kinlink/pipeline.svg"
+	alt="Schéma : des sources CSV, MySQL et MongoDB sont lues, chaque champ est normalisé selon son type, les paires candidates sont trouvées par blocage, les paires sont notées avec les poids de Fellegi–Sunter, puis soit rapprochées automatiquement, soit envoyées à la page de révision"
+	caption="Lire, normaliser, bloquer, noter, puis décider automatiquement uniquement lorsque les indices sont solides."
+	wide
+/>
+
+**Il lit les données là où elles se trouvent.** Des fichiers CSV, y compris des exports Excel aux encodages inhabituels et aux séparateurs point-virgule, ainsi que MySQL et MongoDB. Il se limite à la lecture, et uniquement des colonnes que vous configurez.
+
+**Chaque programme décrit ses propres champs.** Deux programmes ne collectent jamais exactement les mêmes données, il n’y a donc pas de schéma fixe. Un petit fichier YAML liste les champs et attribue un type à chacun :
+
+```yaml
+source:
+  type: mysql
+  url: ${REGISTRY_URL}        # secrets come from the environment
+  table: beneficiaries
+  id: beneficiary_id
+
+fields:
+  - name: name
+    type: person_name
+    from: [first_name, other_names, surname]
+    languages: [ak, ha, en]
+  - name: birth
+    type: birth_date
+    from: date_of_birth
+    formats: ["%d/%m/%Y", "%Y-%m-%d", "%d-%b-%y"]
+    age_column: age
+  - name: phone
+    type: phone
+    from: phone
+    country_code: "233"
+  - name: village
+    type: category
+    from: village
+```
+
+C’est le type qui fait le travail :
+- **`person_name`** ignore l’ordre des mots, écarte les titres honorifiques comme *Nana* et *Alhaji*, et ramène les orthographes à un seul nom grâce à des tables par langue : *Kweku/Kwaku*, *Kodwo/Kojo*, *Esi/Akosua*, *Muhammad/Mohammed*. Il réduit aussi chaque mot à une clé phonétique, de sorte que *Mensah* et *Mensa* concordent.
+- **`birth_date`** lit plusieurs formats. Il traite le 1er janvier et les dates qui reviennent de façon suspecte comme « année seule », et convertit un âge estimé en année de naissance.
+- **`phone`** convertit tous les formats en numéro international et traite la notation scientifique d’Excel comme un nombre dont les chiffres ont été perdus.
+
+**Il apprend les poids à partir de vos données.** Pour la notation, nous nous appuyons sur [Splink](https://github.com/moj-analytical-services/splink), la bibliothèque de rapprochement d’enregistrements du ministère de la Justice britannique. Elle met en œuvre le modèle de Fellegi–Sunter : pour chaque champ, elle apprend ce que chaque type de concordance révèle sur le fait que deux dossiers désignent une même personne, par maximisation de l’espérance sur le jeu de données lui-même. Si vous ajoutez un champ, il n’y a rien à régler à la main. L’ajustement par fréquence des termes fait qu’un nom courant, ou un numéro de téléphone partagé par de nombreux dossiers, compte moins qu’un nom ou un numéro rare.
+
+**Il explique tout, et laisse les humains trancher les cas difficiles.** Les paires au-dessus de 0,99 sont rapprochées automatiquement. Les paires entre 0,80 et 0,99 vont vers une page de révision.
+
+<Figure
+	src={pairView}
+	alt="Vue d’une paire dans Kinlink : deux dossiers côte à côte avec les différences surlignées, un diagramme en barres montrant comment chaque champ a fait varier le score, et les boutons Same person, Not the same et Unsure"
+	caption="Ordre des noms inversé, date de naissance fictive, deux formats de téléphone et même une erreur de saisie sur le sexe : les raisons figurent sur la page."
+	wide
+/>
+
+## Tester sans les données de quiconque
+
+Nous ne mettrons jamais de vraies données de bénéficiaires dans un dépôt public, c’est pourquoi Kinlink fournit un générateur de **dossiers ghanéens synthétiques**. Le réalisme comptait plus que la taille :
+
+- **De vraies conventions de nommage.** Les enfants akan et éwé reçoivent le nom du jour de la semaine où ils sont nés : Kwame pour un samedi, Akosua pour un dimanche. Les noms du Nord suivent les orthographes haoussa et dagbani de noms arabes. Les noms ga conservent leurs *Nii* et *Naa*.
+- **Des ménages.** Les familles partagent un nom de famille, un village et, le plus souvent, le téléphone de la personne qui s’occupe des enfants, qui se retrouve aussi sur les dossiers des enfants.
+- **Trois programmes, trois habitudes.** L’un écrit `17/10/2009` et `0267380052`, un autre `2009-10-17` en majuscules avec `+233 26 738 0052`, et le dernier `17-Oct-09` avec des numéros qu’Excel a parfois déformés.
+- **Les erreurs habituelles.** Dates fictives, âges estimés, surnoms, orthographes twi et fanti, fautes de frappe, valeurs manquantes et cartes SIM changées.
+
+Chaque dossier porte l’identifiant réel de la personne, ce qui permet d’évaluer exactement une exécution. `kinlink generate`, `kinlink link` et `kinlink evaluate` bouclent l’ensemble en moins d’une minute.
+
+## Résultats
+
+Sur 10 000 personnes synthétiques représentant 13 717 dossiers et 4 468 paires de doublons réels, le rapprochement prend environ trois secondes sur un ordinateur portable :
+
+<Figure
+	src="/images/kinlink/results.svg"
+	alt="Diagramme en barres du rappel : correspondance exacte sur le nom nettoyé et la date de naissance, 28,3 % avec une précision de 99,4 % ; rapprochement automatique de Kinlink, 82,2 % avec une précision de 95,2 % ; Kinlink avec révision, 91,5 % avec une précision de 78,9 % avant révision"
+	caption="La référence nettoie déjà les noms et analyse les dates ; elle ne tolère simplement aucune différence."
+	wide
+/>
+
+| Méthode | Paires signalées | Précision | Rappel |
+|---|---:|---:|---:|
+| Correspondance exacte sur le nom nettoyé et la date de naissance | 1 273 | 99,4 % | 28,3 % |
+| Kinlink, rapprochement automatique (≥ 0,99) | 3 857 | 95,2 % | 82,2 % |
+| Kinlink, rapprochement automatique + révision (≥ 0,80) | 5 186 | 78,9 % | 91,5 % |
+
+L’approche minutieuse par tableur est précise, mais ne trouve qu’à peine un quart des doublons. Kinlink en trouve quatre sur cinq sans que personne n’intervienne, et neuf sur dix une fois qu’un réviseur a traité la zone d’incertitude.
+
+## Un million de dossiers sur une petite machine
+
+Les registres nationaux ne comptent pas 10 000 personnes. Notre première version comparait toutes les paires candidates d’un seul coup, et 138 000 dossiers nécessitaient environ 10 Go de mémoire. Kinlink accepte désormais une limite de mémoire (`memory_limit: 600MB` dans le fichier de projet, ou `--memory-limit`). Il apprend le modèle une seule fois à partir d’un échantillon pouvant atteindre 200 000 dossiers, puis répartit les dossiers en parties de taille adaptée et compare chaque partie, et chaque couple de parties, avec le même modèle. Les paires et les scores sont exactement ceux qu’une exécution unique donnerait. Une règle de blocage qui produirait trop de paires candidates, par exemple « un même son de nom et la même année de naissance » sur un million de personnes, est affinée avec le village, la date de naissance complète ou le nom entier, et l’exécution le signale.
+
+Le même générateur synthétique à quatre tailles, avec une limite de 600 Mo, sur un ordinateur portable :
+
+| Dossiers | Paires réelles | Durée | Précision (rapprochement auto.) | Rappel (rapprochement auto.) | Avec révision : rappel |
+|---:|---:|---:|---:|---:|---:|
+| 1 374 | 456 | 1,1 s | 94,8 % | 79,2 % | 93,0 % |
+| 13 717 | 4 468 | 2,7 s | 95,2 % | 82,2 % | 91,5 % |
+| 137 972 | 45 978 | 12,2 s | 96,5 % | 78,3 % | 83,9 % |
+| 1 007 926 | 336 482 | 141 s | 95,1 % | 73,6 % | 81,4 % |
+
+L’exécution à un million de dossiers tient dans un conteneur de 1,5 Go : le rapprochement lui-même a culminé à 1,04 Go. L’exécution à 138 000 dossiers, qui nécessitait 10 Go, prend désormais 12 secondes.
+
+La précision reste autour de 95 % quelle que soit la taille, mais le rappel baisse à mesure que la population grandit, et nous avons pris le temps de comprendre pourquoi. Ce n’est pas dû aux règles affinées : seulement 3 % des paires réelles ne sont atteintes par aucune règle, à 138 000 dossiers comme à un million. La baisse vient des scores. Dans une population d’un million de personnes, bien plus de personnes différentes partagent un village, une année de naissance et un nom proche ; deux dossiers qui ne concordent que sur ces éléments ont donc, à juste titre, moins de chances de désigner la même personne, et passent sous le seuil de rapprochement automatique. Ce qui les fait remonter, ce sont davantage d’indices, comme un téléphone, une carte d’identité, une date de naissance complète ou des informations sur le ménage, et non des règles plus laxistes. Chaque chiffre ci-dessus provient de `python benchmarks/run.py`, vous pouvez donc le vérifier.
+
+## Ce que les erreurs nous ont appris
+
+Notre première exécution atteignait 92 % de précision et 70 % de rappel. Voici les changements qui ont fait bouger les chiffres, et chacun était une leçon sur les *données*, pas une astuce de modélisation.
+
+### N’apprenez pas à quoi ressemble une correspondance à partir de téléphones partagés
+
+La maximisation de l’espérance a besoin d’un ensemble de paires candidates pour apprendre. Notre première version s’entraînait sur des paires partageant un numéro de téléphone, or dans les ménages ghanéens, un téléphone partagé signifie généralement *parent*, pas *même personne*. Le modèle en a conclu qu’une date de naissance différente n’avait guère d’importance.
+
+Nous classons désormais les ensembles d’entraînement. Les paires qui partagent une carte d’identité viennent en premier, puis celles qui partagent un nom et une année de naissance, et les paires fondées uniquement sur le téléphone en dernier. Le rappel au rapprochement automatique est passé d’environ 70 % à 81 % sans changement de précision.
+
+### Un téléphone de ménage partagé est un indice plus faible qu’un téléphone rare
+
+La plupart des faux rapprochements restants concernaient deux personnes d’un même ménage : un père et son fils tous deux appelés Kwaku Frimpong, ou des sœurs portant le même nom de jour. Elles partagent un nom de famille, un village et un téléphone. L’ajustement par fréquence des termes sur les numéros de téléphone et les noms complets, de sorte qu’un numéro présent sur six dossiers compte moins qu’un numéro présent sur un seul, a fait passer la précision d’environ 92 % à environ 95 %.
+
+### Vérifiez que vos données synthétiques ne vous mentent pas
+
+Notre générateur tirait d’abord le prénom anglais de chaque enfant de façon indépendante, si bien que des frères et sœurs recevaient souvent des noms complets identiques, ce que les parents ne font pas. Des frères et sœurs portant le même nom de jour existent bel et bien, mais les familles ajoutent un nom distinctif. Corriger le générateur a rendu le test plus réaliste. Cela n’a pas flatté le modèle : les cas difficiles qui restent sont de vrais cas.
+
+### Rendez la référence équitable
+
+Notre première référence comparait noms et dates comme du texte brut. Elle ne trouvait presque rien, car chaque programme met les dates en forme différemment. Cela faisait paraître Kinlink formidable et ne nous apprenait rien. La référence du tableau nettoie d’abord les noms et analyse les dates, ce que ferait réellement un analyste soigneux.
+
+### Le cas difficile, c’est le ménage
+
+Le modèle de Fellegi–Sunter suppose que les champs sont indépendants. Au sein d’un ménage, ils ne le sont pas : le même téléphone, le même nom de famille et le même village vont ensemble. Les erreurs restantes concernent presque toutes des proches, et elles tombent dans la zone de révision, ce qui est leur place. Comparer conjointement les champs corrélés est notre prochaine amélioration de la précision.
+
+## La page de révision
+
+La page de révision fait partie de l’outil open source, car un moteur de rapprochement qui en serait dépourvu ne servirait pas à grand-chose à un programme.
+
+<Figure
+	src={reviewQueue}
+	alt="File de révision de Kinlink listant les paires candidates avec leurs scores et les raisons pour lesquelles chaque champ concorde ou non"
+	caption="La file : score le plus élevé en premier, avec le verdict de chaque champ d’un coup d’œil."
+	wide
+/>
+
+Les réviseurs marquent une paire comme *Same person* (même personne), *Not the same* (pas la même) ou *Unsure* (incertain), avec une note. Une paire marquée *Not the same* n’est plus jamais signalée, et chaque décision enregistre la date à laquelle elle a été prise.
+
+De nombreux programmes n’ont pas de base de données du tout, seulement des tableurs mensuels. Un administrateur peut donc **téléverser un CSV** sur la page. Kinlink détecte l’encodage et le séparateur, signale les lignes qu’il n’a pas pu lire avec leurs numéros, affiche les premières lignes et demande quelle colonne correspond à quoi. Le fichier du mois suivant, avec les mêmes colonnes, n’a besoin d’aucune correspondance.
+
+<Figure
+	src={csvUpload}
+	alt="Page de téléversement CSV de Kinlink montrant l’encodage et le séparateur détectés, une ligne illisible, un aperçu des premières lignes et des listes déroulantes pour associer les colonnes du fichier"
+	caption="Un export Excel avec points-virgules et ses propres noms de colonnes, associé en une minute."
+	wide
+/>
+
+## Et ensuite
+
+Le README est explicite sur les limites actuelles de Kinlink. Voici la suite de la liste :
+
+1. **Connexion et rôles** avant que la page ne s’approche d’un réseau. Aujourd’hui, elle n’écoute que sur localhost.
+2. **Exécutions incrémentales** qui ne comparent que les dossiers nouveaux et modifiés.
+3. **Rapprochement des ménages,** pour apparier des ménages entiers et pas seulement des personnes.
+4. **Rapprochement entre organismes sans partage de données personnelles,** grâce à des encodages par filtres de Bloom à clé.
+5. **Comparaisons conjointes** pour les champs corrélés comme le téléphone et le village.
+
+Les contributions les plus précieuses ne demandent aucune connaissance de Python. Les règles de noms de Kinlink sont du [simple YAML](https://github.com/teamscolah/kinlink/tree/main/src/kinlink/rules) : titres honorifiques et variantes orthographiques par langue. Nous fournissons des tables akan (twi et fanti), du nord du Ghana et anglaises. L’éwé, le ga, le dagbani, le yoruba et le swahili l’amélioreraient chacun pour des millions de personnes, et chacun nécessite la relecture d’un locuteur natif.
+
+Kinlink est [sur GitHub](https://github.com/teamscolah/kinlink) sous licence Apache 2.0. Si vous gérez un registre, un programme ou un système d’information de gestion et que ce problème vous est familier, [nous serions ravis d’échanger avec vous](https://github.com/teamscolah).

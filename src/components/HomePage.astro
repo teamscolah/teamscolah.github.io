@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from './BaseHead.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import PostCard from './PostCard.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { CHROME, COLLECTIONS, HOME, homePath, type Lang, LANGS, UI } from '../i18n';
+import type { Post } from '../lib/postPaths';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = HOME[lang];
+const posts = ((await getCollection(COLLECTIONS[lang])) as Post[]).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const [latest, ...rest] = posts;
+---
+
+
+<!doctype html>
+<html lang={UI[lang].htmlLang}>
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		{LANGS.map((l) => <link rel="alternate" hreflang={UI[l].htmlLang} href={new URL(homePath(l), Astro.site)} />)}
+	</head>
+	<body>
+		<Header lang={lang} />
+		<main class="wrap">
+			<section class="intro">
+				<p class="eyebrow">{text.eyebrow}</p>
+				<h1>{text.heading}</h1>
+				<p>{text.intro}</p>
+				<nav class="langs" aria-label={CHROME[lang].language}>
+					{LANGS.map((l) =>
+						l === lang ? (
+							<span aria-current="page" title={UI[l].label}>{UI[l].short}</span>
+						) : (
+							<a href={homePath(l)} hreflang={UI[l].htmlLang} lang={UI[l].htmlLang} title={UI[l].label}>{UI[l].short}</a>
+						),
+					)}
+				</nav>
+				{text.note && <p class="note">{text.note}</p>}
+			</section>
+			{latest && (
+				<section class="featured">
+					<PostCard post={latest} featured lang={lang} />
+				</section>
+			)}
+			{rest.length > 0 && (
+				<section class="grid">
+					{rest.map((post) => <PostCard post={post} lang={lang} />)}
+				</section>
+			)}
+		</main>
+		<Footer lang={lang} />
+	</body>
+</html>
+
+<style>
+	.intro {
+		max-width: 760px;
+		padding: 5rem 0 3.5rem;
+	}
+	.intro h1 {
+		margin: 0.8rem 0 1.2rem;
+	}
+	.intro > p:not(.eyebrow):not(.note) {
+		font-size: 1.15rem;
+		margin: 0;
+	}
+	.langs {
+		display: flex;
+		gap: 0.75rem;
+		margin: 1.5rem 0 0;
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0.05em;
+	}
+	.langs span {
+		color: var(--ink);
+	}
+	.langs a {
+		color: var(--muted);
+		text-decoration: none;
+	}
+	.langs a:hover {
+		color: var(--ink);
+	}
+	.note {
+		margin: 0.6rem 0 0;
+		font-size: 0.8rem;
+		font-style: italic;
+		color: var(--muted);
+	}
+	.featured {
+		padding-bottom: 3.5rem;
+		border-bottom: 1px solid var(--line);
+		margin-bottom: 3.5rem;
+	}
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+		gap: 3rem 2.5rem;
+	}
+	@media (max-width: 720px) {
+		.intro {
+			padding: 3rem 0 2.5rem;
+		}
+		.grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

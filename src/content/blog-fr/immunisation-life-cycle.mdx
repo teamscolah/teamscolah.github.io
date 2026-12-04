@@ -1,0 +1,150 @@
+---
+title: 'De l’enregistrement de la naissance à la dernière dose : la vaccination sur un système qui vous appartient'
+description: 'À chaque étape des programmes de vaccination, des enfants passent entre les mailles du filet : naissances non enregistrées, doses non consignées, relances manquées, réfrigérateurs vides. Voici comment Scolah Compass suit un enfant tout au long de son parcours vaccinal, et comment une institution peut devenir propriétaire du système qui le permet.'
+pubDate: '2026-11-25'
+heroImage: '../../assets/blog/immunisation/mother-and-baby.jpg'
+heroAlt: 'Une femme portant un bébé sur le dos tout en s’occupant de jeunes plants dans un champ'
+heroCredit: 'Photo de Annie Spratt sur <a href="https://unsplash.com/photos/GaLzDCnA5EI">Unsplash</a>'
+tags: ['Produit', 'Santé']
+---
+
+import Figure from '../../components/Figure.astro';
+import PhoneFrame from '../../components/PhoneFrame.astro';
+import nurse from '../../assets/blog/immunisation/nurse-and-child.jpg';
+import doseCycles from '../../assets/blog/immunisation/dose-cycles.png';
+import dosesGiven from '../../assets/blog/immunisation/doses-given.png';
+import childJourney from '../../assets/blog/immunisation/child-journey.png';
+import vaccineStock from '../../assets/blog/immunisation/vaccine-stock.png';
+import sessionBatch from '../../assets/blog/immunisation/session-batch.png';
+import followUpCase from '../../assets/blog/immunisation/follow-up-case.png';
+import coverage from '../../assets/blog/immunisation/coverage-indicator.png';
+import mobileDose from '../../assets/blog/immunisation/mobile-dose-detail.png';
+import mobileProof from '../../assets/blog/immunisation/mobile-record-proof.png';
+
+Amina naît à la maison, dans un village situé à deux heures de la clinique la plus proche. Sa naissance est enregistrée six semaines plus tard, lorsque sa mère l’amène pour ses premiers vaccins. Elle reçoit à temps ses deux premières doses du vaccin pentavalent. Puis la famille déménage dans un autre district pour cultiver la terre, et personne ne remarque que sa troisième dose n’a jamais été administrée. Un an plus tard, elle figure dans deux registres de cliniques sous deux orthographes, et dans aucun des deux comme entièrement vaccinée.
+
+Chaque élément de cette histoire est courant, et chacun est un problème de données. Cet article suit un enfant tout au long du cycle de vie de la vaccination, montre où les enfants disparaissent et explique comment Scolah Compass les suit à chaque étape. Il se termine sur la manière dont une institution peut devenir propriétaire du système qui rend cela possible.
+
+## Où les enfants disparaissent
+
+- **Des naissances jamais enregistrées.** Un enfant qui ne figure sur aucune liste ne peut pas être convoqué pour un vaccin.
+- **Des doses jamais consignées.** Les séances de proximité ont lieu là où il n’y a pas de réseau, et une feuille de pointage papier est recopiée dans un registre, en retard ou jamais.
+- **Des perdus de vue que personne ne relance.** Une troisième dose manquée ressemble à celle d’un enfant qui a déménagé, qui est décédé ou qui a été vacciné ailleurs.
+- **Des stocks épuisés ou périmés.** Une séance sans assez de doses renvoie les familles chez elles. Les doses qui expirent dans un entrepôt sont payées deux fois.
+- **Des chiffres qui ne concordent pas.** Le même enfant dans deux registres fait paraître la couverture meilleure qu’elle ne l’est, tandis que l’enfant qui a déménagé n’est compté nulle part.
+
+## Suivre un enfant
+
+<Figure
+	src="/images/immunisation/life-cycle.svg"
+	alt="Schéma : le cycle de vie vaccinal d’un enfant en sept étapes : enregistrer, inscrire, planifier chaque dose, vacciner, relancer, rapporter, terminer. Scolah Compass Exchange relie l’enregistrement à l’état civil et les rapports à DHIS2 ; Scolah Compass Resources fournit les doses"
+	caption="Sept étapes, un seul dossier. Scolah Compass Resources gère les vaccins ; Scolah Compass Exchange assure la liaison avec l’état civil et DHIS2."
+	wide
+/>
+
+### 1. Enregistrer la naissance
+
+Le dossier d’Amina peut démarrer de deux façons. Lorsque l’état civil dispose déjà de son acte de naissance, [Scolah Compass Exchange](https://docs.scolah.com/fr/exchange/) le lit depuis le système d’enregistrement, par exemple OpenCRVS, et crée son dossier. Lorsqu’un agent de santé rencontre un enfant dont la naissance n’a jamais été enregistrée, Exchange peut envoyer une notification de naissance à l’état civil, afin qu’un officier puisse la finaliser. Dans les deux cas, Amina est rattachée dès le départ à son ménage et à sa zone.
+
+### 2. Inscrire au programme
+
+Amina est inscrite au programme de vaccination comme à n’importe quel autre programme Scolah Compass. Son dossier indique les programmes auxquels elle participe, et une chronologie consigne chaque étape : quand elle a été enregistrée, inscrite et vaccinée, et par qui.
+
+<Figure
+	src={childJourney}
+	alt="Le parcours d’Amina Iddrisu dans Scolah Compass : sa dose de vaccin pentavalent approuvée puis administrée, chacune avec l’heure et la personne qui l’a enregistrée"
+	caption="La chronologie d’Amina : chaque dose, avec la date de son administration et la personne qui l’a donnée."
+/>
+
+### 3. Planifier chaque dose
+
+Le calendrier vaccinal national se trouve dans le moteur de décaissement, le même qui gère les paiements en espèces et en nature. Chaque dose, comme le BCG, les trois doses de pentavalent ou la rougeole, est configurée une seule fois sous forme de **cycle** pour un article en nature : le vaccin. Lorsqu’une séance est planifiée, un lot est créé à partir du cycle, et ses filtres sélectionnent les enfants concernés, par programme, zone et date de naissance. Les aidants peuvent recevoir des rappels par SMS, WhatsApp ou USSD, avec les mêmes filtres.
+
+<Figure
+	src={doseCycles}
+	alt="Liste des cycles de décaissement de Scolah Compass : rougeole-rubéole 1 à 9 mois, Penta 3 et OPV 3 à 14 semaines, Penta 2 et OPV 2 à 10 semaines, Penta 1 et OPV 1 à 6 semaines, et BCG et OPV 0 à la naissance, tous en nature et actifs"
+	caption="Le calendrier national sous forme de cycles de doses, un par dose."
+/>
+
+<Figure
+	src={sessionBatch}
+	alt="Un lot de séance de proximité Penta 1 dans Scolah Compass : sept enfants sélectionnés par programme et par plage de dates de naissance, six doses administrées et aucun échec"
+	caption="Une séance issue du cycle Penta 1 : les enfants concernés, choisis par programme et date de naissance."
+/>
+
+### 4. Vacciner et approvisionner en doses
+
+Chaque dose administrée est consignée dans le dossier de l’enfant, avec une preuve de son administration, comme la photo du carnet de santé de l’enfant signé. Le personnel d’une clinique enregistre les doses et les preuves dans le portail web de Scolah Compass. Les vaccinateurs des séances de proximité utilisent l’application mobile Scolah Compass, qui fonctionne hors ligne et se synchronise au retour du réseau.
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', alignItems: 'start' }}>
+<PhoneFrame
+	src={mobileProof}
+	alt="Application mobile Scolah Compass, écran Enregistrer un décaissement pour un enfant lors d’une séance de proximité : une ligne Preuve pour ajouter une photo, une note indiquant que la dose a été administrée et le carnet signé, et des options pour prendre une photo ou en choisir une dans la galerie"
+	caption="Enregistrement d’une dose sur l’application Android, avec la photo du carnet signé comme preuve."
+/>
+<PhoneFrame
+	src={mobileDose}
+	alt="Application mobile Scolah Compass affichant la dose d’Amina Iddrisu : un vaccin pentavalent, en nature, deux numéros de référence, marqué comme administré, avec la note du vaccinateur"
+	caption="La dose d’Amina sur le téléphone : le vaccin, la date d’administration et la note du vaccinateur."
+/>
+</div>
+
+Les doses elles-mêmes sont gérées par [Scolah Compass Resources](https://docs.scolah.com/fr/resources/). Le vaccin d’un cycle de dose est lié à un article de stock dans Resources. Un lot réserve les doses dont sa séance a besoin, et chaque dose administrée est enregistrée comme un mouvement de stock. Resources suit aussi les lots et les dates de péremption à la réception des vaccins, les transferts entre entrepôts et les inventaires, de sorte qu’un district puisse voir ce qu’il détient et ce qui expirera en premier.
+
+<Figure
+	src={vaccineStock}
+	alt="Soldes de stock de Scolah Compass Resources pour un entrepôt de vaccins de district : vaccins BCG, rougeole-rubéole et pentavalent, avec les lots de pentavalent, leurs dates de péremption et un indicateur de péremption proche"
+	caption="L’entrepôt de vaccins du district dans Scolah Compass Resources : chaque lot, sa date de péremption et celui à utiliser en premier."
+/>
+
+<Figure
+	src={nurse}
+	alt="Une infirmière en tenue verte, un stéthoscope autour du cou, discute avec une jeune fille assise sur un canapé"
+	caption='Chaque dose est enregistrée là où elle est administrée, même sans réseau. Photo de Lisa Marie Theck sur <a href="https://unsplash.com/photos/5PMciQ-z8Xs">Unsplash</a>'
+/>
+
+<Figure
+	src={dosesGiven}
+	alt="Doses confirmées lors d’une séance de proximité Penta 1 : six enfants, chacun avec une dose de vaccin pentavalent et un numéro de référence"
+	caption="Chaque dose administrée pendant la séance, enregistrée dans le dossier de l’enfant. Un enfant encore en attente fera l’objet d’une relance."
+/>
+
+### 5. Relancer les doses manquées
+
+Après une séance, le lot indique quels enfants ont reçu leur dose et lesquels sont encore en attente. Ceux qui restent en attente sont les perdus de vue. Les travailleurs sociaux peuvent les relancer par des rappels, des dossiers de suivi et des visites à domicile, chacun consigné dans la chronologie de l’enfant. Lorsque la famille d’Amina déménage, son dossier la suit : un agent de santé du nouveau district voit les doses qu’elle a reçues et celle qui lui manque.
+
+<Figure
+	src={followUpCase}
+	alt="Un dossier de suivi Scolah Compass à priorité élevée pour un enfant qui a manqué sa première dose de pentavalent, avec une visite à domicile planifiée"
+	caption="Une dose manquée devient un dossier de suivi, avec une visite à domicile pour ramener l’enfant se faire vacciner."
+/>
+
+Lorsque le même enfant est enregistré deux fois, par exemple sous deux orthographes dans deux cliniques, la revue des doublons signale la paire. Le rapprochement est assuré par [Kinlink](https://github.com/teamscolah/kinlink), notre moteur open source de rapprochement d’enregistrements, qui compare les noms, les dates de naissance et les numéros de téléphone même lorsqu’ils ont été écrits différemment.
+
+### 6. Rapporter
+
+Des indicateurs suivent la couverture, les doses administrées et les enfants inscrits, par zone et par mois, par rapport aux cibles fixées par le programme. Exchange transmet les chiffres à DHIS2, afin que le système national d’information sanitaire les reçoive sans que personne ait à les ressaisir.
+
+<Figure
+	src={coverage}
+	alt="Indicateur Scolah Compass de la couverture Penta 3 chez les enfants de moins d’un an : cible de 90 %, résultat de 88 % pour le dernier mois, progression de 98 %"
+	caption="Couverture mensuelle de Penta 3 par rapport à la cible de 90 % du programme."
+/>
+
+### 7. Terminer
+
+Lorsqu’Amina a reçu sa dernière dose prévue, les règles de sortie la proposent pour examen, et son inscription au programme de vaccination est clôturée. Son dossier et sa chronologie restent, prêts pour le prochain programme qu’elle rejoindra, comme la santé scolaire ou une allocation pour enfants.
+
+## Posséder le système, et pas seulement l’utiliser
+
+Les programmes nationaux de vaccination durent des décennies. Le système qui les soutient devrait appartenir au pays, et non dépendre d’un seul fournisseur pour chaque modification. Grâce au transfert de technologie Enterprise, une institution peut devenir propriétaire de Scolah Compass pour son programme.
+
+**Il fonctionne sur les propres serveurs de l’institution**, dans le pays si nécessaire, avec le code source de Scolah Compass, de Scolah Compass Resources et de Scolah Compass Exchange, ainsi que les instructions de compilation, les migrations de base de données, les spécifications d’API et les tests qui les accompagnent.
+
+**Pendant une période convenue, nous le construisons ensemble.** Les ingénieurs de l’institution rejoignent notre équipe d’ingénierie. Ils participent à la planification, à la conception, au développement, à la revue de code, aux tests et aux versions, avec un responsable technique Scolah nommément désigné, et nos ingénieurs passent chaque année du temps sur place avec eux. Ils peuvent modifier le système avec nous ou sans nous. Les modifications du code partagé suivent les mêmes revues, tests et contrôles de sécurité que les nôtres, de sorte que le code reste stable et que l’institution n’est jamais laissée seule.
+
+**Après cette période, le code leur appartient.** L’institution devient pleinement propriétaire du code pour son programme. Elle ne peut pas le revendre, mais elle peut continuer à l’exploiter, à le modifier et à le publier avec sa propre équipe, qui, d’ici là, fait exactement cela depuis des années.
+
+## Nous contacter
+
+Si vous dirigez un programme de vaccination, ou si vous en planifiez le système, nous serons ravis d’en discuter avec vous. La [documentation de Scolah Compass](https://docs.scolah.com/fr/compass/) couvre les programmes, les décaissements et les indicateurs, et la [documentation d’Exchange](https://docs.scolah.com/fr/exchange/) couvre les connecteurs DHIS2 et état civil.

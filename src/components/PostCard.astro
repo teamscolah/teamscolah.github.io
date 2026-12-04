@@ -1,19 +1,22 @@
 ---
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
+import { type Lang, postPath, UI } from '../i18n';
+import type { Post } from '../lib/postPaths';
 import { readingTime } from '../readingTime';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
-	post: CollectionEntry<'blog'>;
+	post: Post;
 	featured?: boolean;
+	lang?: Lang;
 }
 
-const { post, featured = false } = Astro.props;
+const { post, featured = false, lang = 'en' } = Astro.props;
+const ui = UI[lang];
 const { title, description, pubDate, heroImage, heroAlt, tags } = post.data;
 ---
 
-<a class:list={['card', { featured }]} href={`/blog/${post.id}/`}>
+<a class:list={['card', { featured }]} href={postPath(lang, post.id)}>
 	<div class="media">
 		<Image src={heroImage} alt={heroAlt} width={featured ? 1100 : 720} height={featured ? 620 : 400} />
 	</div>
@@ -21,7 +24,7 @@ const { title, description, pubDate, heroImage, heroAlt, tags } = post.data;
 		<span class="eyebrow">{tags[0]}</span>
 		<h2>{title}</h2>
 		<p class="desc">{description}</p>
-		<p class="meta"><FormattedDate date={pubDate} /> · {readingTime(post.body)}</p>
+		<p class="meta"><FormattedDate date={pubDate} locale={ui.dateLocale} /> · {readingTime(post.body, ui.minRead)}</p>
 	</div>
 </a>
 

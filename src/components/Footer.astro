@@ -1,14 +1,22 @@
 ---
+import { CHROME, docsUrl, type Lang } from '../i18n';
+
+interface Props {
+	lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = CHROME[lang];
 const year = new Date().getFullYear();
 ---
 
 <footer>
 	<div class="wrap inner">
-		<p>© {year} Scolah. Written by the people who build it.</p>
+		<p>© {year} Scolah. {t.footer}</p>
 		<p class="links">
 			<a href="https://scolah.com">scolah.com</a>
 			<a href="https://compass.scolah.com">Scolah Compass</a>
-			<a href="https://docs.scolah.com">Docs</a>
+			<a href={docsUrl(lang)}>{t.docs}</a>
 			<a href="https://github.com/teamscolah">GitHub</a>
 			<a href="/rss.xml">RSS</a>
 		</p>

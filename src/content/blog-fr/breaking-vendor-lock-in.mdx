@@ -1,0 +1,126 @@
+---
+title: 'La dépendance au fournisseur (vendor lock-in) en protection sociale, et comment briser le cycle'
+description: 'Un registre construit sur les serveurs, les formats et les équipes d’un seul fournisseur tend à rester chez ce fournisseur, quel qu’en soit le coût. Voici comment le cycle se met en place, ce que les acheteurs peuvent faire, et comment nous avons conçu Scolah Compass pour que vous puissiez l’exploiter, et le quitter, selon vos propres conditions.'
+pubDate: '2026-11-25'
+heroImage: '../../assets/blog/lock-in/server-room-cables.jpg'
+heroAlt: 'Un centre de données avec des rangées d’armoires de serveurs et des câbles réseau bleus courant au plafond'
+heroCredit: 'Photo de Taylor Vick sur <a href="https://unsplash.com/photos/aWslrFhs1w4">Unsplash</a>'
+tags: ['Produit', 'Protection sociale']
+---
+
+import Figure from '../../components/Figure.astro';
+import chainedGate from '../../assets/blog/lock-in/chained-gate.jpg';
+import technician from '../../assets/blog/lock-in/technician-rack.jpg';
+import analyst from '../../assets/blog/lock-in/analyst-laptop.jpg';
+import installations from '../../assets/blog/lock-in/platform-installations.png';
+import exchangeChannel from '../../assets/blog/lock-in/exchange-channel.png';
+import catalog from '../../assets/blog/lock-in/platform-catalog.png';
+
+Le registre social d’un ministère contient deux millions de ménages. Le contrat avec l’entreprise qui l’a construit se termine l’an prochain. Le ministère demande ses données et reçoit un CSV avec la moitié des champs, ou un devis pour un « service d’export ». Il demande ce que coûterait le passage à un autre système, et personne ne sait répondre. Le contrat est donc renouvelé, et le prochain appel d’offres est rédigé autour du système déjà en place.
+
+C’est cela, la dépendance au fournisseur (vendor lock-in). Elle résulte rarement de la mauvaise foi. Elle se construit à partir de décisions ordinaires, chacune raisonnable le jour où elle a été prise, jusqu’à ce que partir coûte plus cher que rester. En protection sociale, les enjeux sont plus élevés que dans la plupart des secteurs : le système décide qui est payé, et les données décrivent les ménages les plus pauvres d’un pays.
+
+Nous vendons des logiciels sur ce marché, nous avons donc un intérêt dans la réponse. Cet article explique comment le cycle se forme, ce que les acheteurs peuvent faire pour le briser, et les choix que nous avons faits dans Scolah Compass pour que vous puissiez l’exploiter, et le quitter, selon vos propres conditions.
+
+## Comment le cycle se forme
+
+<Figure
+	src="/images/lock-in/lock-in-cycle.svg"
+	alt="Schéma du cycle de dépendance : le fournisseur héberge le système et détient les données ; seul le fournisseur peut y accéder ; partir paraît trop risqué ; le prochain appel d’offres est rédigé autour du titulaire ; et retour au début"
+	caption="Chaque étape rend la suivante plus probable, et chaque renouvellement rend le départ plus difficile."
+	wide
+/>
+
+**1. Le fournisseur héberge le système.** L’hébergement chez le fournisseur est le moyen le plus rapide de démarrer, surtout lorsqu’un programme se lance sous la pression du temps. Mais les serveurs, les sauvegardes et les données se trouvent désormais à un endroit que le ministère ne peut pas atteindre seul.
+
+**2. Seul le fournisseur peut y accéder.** Les données sont stockées selon une conception que seule l’équipe du fournisseur comprend. Les exports omettent des champs, ou coûtent plus cher. Chaque lien avec un autre système, tel qu’un prestataire de paiement, un état civil ou DHIS2, est construit par le fournisseur, via le fournisseur.
+
+**3. Partir paraît trop risqué.** Personne ne peut chiffrer une migration, car personne en dehors du fournisseur ne sait ce que contient le système. Les personnes qui le comprennent travaillent pour le fournisseur. Déplacer en cours d’année la liste de paiement d’un transfert monétaire n’est pas un risque qu’un responsable de programme souhaite assumer.
+
+**4. Le prochain appel d’offres est taillé pour le titulaire.** Les exigences sont rédigées en décrivant le système que le ministère possède déjà. Un seul soumissionnaire peut les satisfaire sans migration, donc un seul peut l’emporter. Le cycle recommence, avec plus de données et plus d’intégrations qu’auparavant.
+
+<Figure
+	src={chainedGate}
+	alt="Un portail maintenu fermé par des chaînes en acier et un cadenas"
+	caption='La dépendance est rarement une décision unique. C’est une chaîne de petites décisions. Photo de John Salvino sur <a href="https://unsplash.com/photos/bqGBbLq_yfc">Unsplash</a>'
+/>
+
+## Comment la briser
+
+Ces principes s’appliquent à tout fournisseur, y compris nous. La plupart peuvent figurer dans un appel d’offres ou un contrat.
+
+- **Choisissez où le système s’exécute.** Demandez l’option d’héberger sur vos propres serveurs ou dans un centre de données gouvernemental, même si vous commencez avec l’hébergement du fournisseur. Un système qui n’a jamais fonctionné qu’à un seul endroit est difficile à déplacer par la suite.
+- **Conservez vos données dans des formats lisibles sans le fournisseur.** Les données doivent résider dans des bases de données standard dont les structures sont documentées, afin que votre propre équipe, ou un autre fournisseur, puisse les interroger directement.
+- **Testez la sortie avant d’en avoir besoin.** Demandez un export complet dans le cadre des tests de réception, et chargez-le dans un autre outil. Un export qui n’a jamais été essayé est une promesse, pas une fonctionnalité.
+- **Exigez des interfaces ouvertes.** Des API documentées et des standards ouverts, comme la [Digital Convergence Initiative](https://spdci.org/) pour la protection sociale, FHIR pour la santé et DHIS2 pour les rapports, permettent au prochain système de se connecter au vôtre sans l’aide du fournisseur actuel.
+- **Développez des compétences au sein de votre équipe.** Assurez-vous que des personnes de votre côté peuvent exploiter les serveurs, lire les données et suivre les changements. La formation au transfert de compétences doit figurer dans le contrat, et non être un détail de dernière minute.
+- **Utilisez l’open source là où c’est pertinent.** Des outils comme DHIS2, KoboToolbox et openIMIS peuvent être exploités par n’importe qui. Les choisir ne supprime pas le besoin d’un bon support, mais cela signifie que le support est un marché, et non un monopole.
+- **Inscrivez la sortie dans le contrat.** Convenez du format d’export, de la période de transfert et de qui paie quoi, tant que tout le monde est encore en bons termes.
+
+<Figure
+	src={analyst}
+	alt="Une femme en blazer bleu travaillant sur un ordinateur portable dans un bureau animé"
+	caption='La meilleure protection contre la dépendance, ce sont des personnes de votre propre équipe qui comprennent le système. Photo de Akinyemi Gbadamosi sur <a href="https://unsplash.com/photos/T_CkxezKRTA">Unsplash</a>'
+/>
+
+## Comment nous avons conçu Scolah Compass pour cela
+
+Scolah Compass n’est pas open source, nous sommes donc aussi un fournisseur. Ce que nous pouvons faire, c’est rendre le départ possible, et faire du maintien un choix. Voici les décisions que nous avons prises avec [Scolah Compass Platform](https://docs.scolah.com/fr/platform/), qui exécute Scolah Compass et d’autres outils sur des serveurs dont vous êtes propriétaire.
+
+### Il s’exécute sur vos serveurs
+
+Vous choisissez les machines : dans un centre de données ministériel, un cloud national ou une salle serveur au bout du couloir. Les installations fonctionnent aujourd’hui sur des serveurs Docker, et sur des clusters Kubernetes avec la prochaine version de l’agent. Vous pouvez donner à chacune sa propre adresse web, y compris un domaine gouvernemental, avec HTTPS configuré automatiquement.
+
+Un petit programme sur chaque serveur, l’agent, effectue les installations et les mises à jour. Il établit uniquement des connexions sortantes, en HTTPS, de sorte que vous n’ouvrez aucun port entrant vers nous. Chaque application arrive sous forme de bundle signé de versions figées, et l’agent refuse tout ce qui a été modifié. Votre équipe de sécurité peut voir exactement ce qui s’exécute et pourquoi. La [page de sécurité](https://docs.scolah.com/fr/platform/security/) détaille ce que l’agent peut et ne peut pas faire.
+
+<Figure
+	src={installations}
+	alt="Liste des installations de Scolah Compass Platform : applications de tableaux de bord de programme, d’accueil des bénévoles et de formation du personnel fonctionnant sur les propres serveurs de l’organisation, avec leur état et leur dernier rapport"
+	caption="Chaque application sur vos serveurs, son état et son dernier rapport de santé, dans un seul portail."
+/>
+
+<Figure
+	src={technician}
+	alt="Un technicien en gilet haute visibilité travaillant sur un équipement dans une baie de serveurs"
+	caption='Vos serveurs, votre équipe, vos règles. Photo de Valentin Lacoste sur <a href="https://unsplash.com/photos/ufT32_VFS-I">Unsplash</a>'
+/>
+
+### Vos données restent chez vous, dans des bases de données standard
+
+Les données applicatives résident sur vos serveurs, dans des bases de données open source largement utilisées : PostgreSQL, MongoDB et MinIO pour les fichiers. Notre plateforme conserve la configuration, les rapports d’état et les chiffres d’utilisation, pas les dossiers de vos bénéficiaires. Votre équipe peut sauvegarder et interroger les bases de données avec des outils standard, sans rien nous demander.
+
+### La sortie des données est intégrée
+
+- **L’API publique** permet à d’autres systèmes de lire les données de Scolah Compass, avec des clés limitées aux données dont ils ont besoin.
+- **Les exports CSV et Excel** sont disponibles sur les principales listes, telles que les bénéficiaires, les ménages et les programmes.
+- **[Scolah Compass Exchange](https://docs.scolah.com/fr/exchange/)** déplace des enregistrements entre Scolah Compass et d’autres systèmes, notamment DHIS2, des serveurs FHIR et des bases de données, sans code spécifique de notre part.
+- **La reprise après sinistre**, avec la prochaine version de l’agent, conserve une copie de secours sur un second serveur de votre choix. Les sauvegardes sont envoyées vers un bucket compatible S3 que vous contrôlez, chiffrées avec un mot de passe que vous définissez.
+
+<Figure
+	src={exchangeChannel}
+	alt="Un canal Scolah Compass Exchange sur son canevas : événements de bénéficiaires filtrés, champs mappés, et enregistrements créés sur un serveur de dossiers de santé FHIR partagé"
+	caption="Un canal Exchange envoyant les bénéficiaires de Scolah Compass vers un serveur de dossiers de santé FHIR, construit sans code spécifique."
+/>
+
+### Les autres outils sont à côté des nôtres, pas derrière
+
+La même plateforme installe des applications open source largement utilisées : DHIS2, openIMIS, UNICEF HOPE, KoboToolbox, OpenMRS, Metabase et Moodle, entre autres. Ce sont les projets open source publiés par leurs communautés, et vous pouvez continuer à les exploiter avec ou sans nous. Nous avons publié notre propre moteur de rapprochement d’enregistrements, [Kinlink](https://github.com/teamscolah/kinlink), en open source pour la même raison : le rapprochement des bénéficiaires entre programmes ne devrait dépendre d’aucun fournisseur en particulier.
+
+<Figure
+	src={catalog}
+	alt="Catalogue d’applications de Scolah Compass Platform : KoboToolbox, Metabase, Scolah Compass, DHIS2, LiteLLM, Keycloak, Moodle et openIMIS, la plupart gratuits et open source"
+	caption="Le catalogue : les outils open source s’installent à côté de Scolah Compass, sur les mêmes serveurs."
+/>
+
+## Là où nous détenons encore les clés
+
+Être clair sur ce point compte plus que toute fonctionnalité ci-dessus.
+
+- **Scolah Compass lui-même est notre logiciel.** Les nouvelles versions, les correctifs et le support viennent de nous.
+- **Les mises à jour et le portail de gestion viennent de nous.** Votre équipe peut exploiter les serveurs et les bases de données, mais le passage à une nouvelle version de Scolah Compass passe par notre plateforme.
+
+C’est pourquoi nous vous encourageons à nous soumettre à la même liste de vérification qu’à tout autre fournisseur. Demandez un export complet lors des tests de réception. Chargez-le ailleurs. Inscrivez les conditions de transfert dans le contrat. Un fournisseur certain que vous voudrez rester ne devrait pas hésiter à vous faciliter le départ.
+
+## Nous contacter
+
+Si vous préparez un registre, un système d’information de gestion ou un appel d’offres pour l’un d’eux, et souhaitez discuter d’hébergement, de propriété des données ou de conditions de sortie, nous serons heureux de vous aider, même si le système que vous choisissez n’est pas le nôtre. La [documentation de Scolah Compass Platform](https://docs.scolah.com/fr/platform/) couvre en détail les serveurs, les installations et la sécurité.

@@ -1,10 +1,20 @@
 ---
+import { aboutPath, CHROME, homePath, type Lang } from '../i18n';
 import HeaderLink from './HeaderLink.astro';
+
+interface Props {
+	lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = CHROME[lang];
+const about = aboutPath(lang);
+const onAbout = Astro.url.pathname.startsWith(about);
 ---
 
 <header>
 	<nav class="wrap">
-		<a class="brand" href="/" aria-label="Scolah Engineering home">
+		<a class="brand" href={homePath(lang)} aria-label={t.home}>
 			<svg viewBox="0 0 61.14 60.34" width="28" height="28" aria-hidden="true">
 				<path
 					fill="var(--accent)"
@@ -19,10 +29,10 @@ import HeaderLink from './HeaderLink.astro';
 			<span class="team">engineering</span>
 		</a>
 		<div class="links">
-			<HeaderLink href="/">Blog</HeaderLink>
-			<HeaderLink href="/about/">About</HeaderLink>
+			<HeaderLink href={homePath(lang)} active={!onAbout}>{t.blog}</HeaderLink>
+			<HeaderLink href={about} active={onAbout}>{t.about}</HeaderLink>
 			<a class="ext" href="https://scolah.com">scolah.com</a>
-			<a class="gh" href="https://github.com/teamscolah" aria-label="Scolah on GitHub">
+			<a class="gh" href="https://github.com/teamscolah" aria-label={t.github}>
 				<svg viewBox="0 0 16 16" aria-hidden="true" width="20" height="20">
 					<path
 						fill="currentColor"

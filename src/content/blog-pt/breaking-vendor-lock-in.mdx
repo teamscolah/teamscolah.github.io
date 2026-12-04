@@ -1,0 +1,126 @@
+---
+title: 'Aprisionamento tecnológico (vendor lock-in) na proteção social, e como quebrar o ciclo'
+description: 'Um registro construído sobre os servidores, os formatos e as pessoas de um único fornecedor tende a ficar com esse fornecedor, custe o que custar. Veja como o ciclo se forma, o que os compradores podem fazer e como construímos o Scolah Compass para que você possa operá-lo, e deixá-lo, nos seus próprios termos.'
+pubDate: '2026-11-25'
+heroImage: '../../assets/blog/lock-in/server-room-cables.jpg'
+heroAlt: 'Um data center com fileiras de gabinetes de servidores e cabos de rede azuis passando por cima'
+heroCredit: 'Foto de Taylor Vick no <a href="https://unsplash.com/photos/aWslrFhs1w4">Unsplash</a>'
+tags: ['Produto', 'Proteção social']
+---
+
+import Figure from '../../components/Figure.astro';
+import chainedGate from '../../assets/blog/lock-in/chained-gate.jpg';
+import technician from '../../assets/blog/lock-in/technician-rack.jpg';
+import analyst from '../../assets/blog/lock-in/analyst-laptop.jpg';
+import installations from '../../assets/blog/lock-in/platform-installations.png';
+import exchangeChannel from '../../assets/blog/lock-in/exchange-channel.png';
+import catalog from '../../assets/blog/lock-in/platform-catalog.png';
+
+O registro social de um ministério reúne dois milhões de domicílios. O contrato com a empresa que o construiu termina no ano que vem. O ministério pede seus dados e recebe um CSV com metade dos campos, ou um orçamento para um "serviço de exportação". Pergunta quanto custaria migrar para outro sistema, e ninguém sabe dizer. Então o contrato é renovado, e a próxima licitação é escrita em torno do sistema que já existe.
+
+Isso é o aprisionamento tecnológico (vendor lock-in). Raramente é resultado de má-fé. Ele se acumula a partir de decisões comuns, cada uma sensata no dia em que foi tomada, até que sair custe mais do que ficar. Na proteção social, o que está em jogo é maior do que na maioria dos setores: o sistema decide quem recebe pagamento, e os dados descrevem os domicílios mais pobres de um país.
+
+Nós vendemos software neste mercado, então temos interesse na resposta. Este artigo explica como o ciclo se forma, o que os compradores podem fazer para quebrá-lo e as escolhas que fizemos no Scolah Compass para que você possa operá-lo, e deixá-lo, nos seus próprios termos.
+
+## Como o ciclo se forma
+
+<Figure
+	src="/images/lock-in/lock-in-cycle.svg"
+	alt="Diagrama do ciclo de aprisionamento: o fornecedor hospeda o sistema e detém os dados; só o fornecedor consegue acessá-lo; sair parece arriscado demais; a próxima licitação é escrita em torno do atual contratado; e de volta ao início"
+	caption="Cada etapa torna a seguinte mais provável, e cada renovação torna a saída mais difícil."
+	wide
+/>
+
+**1. O fornecedor hospeda o sistema.** Hospedar com o fornecedor é a forma mais rápida de entrar em operação, principalmente quando um programa começa sob pressão de prazo. Mas os servidores, os backups e os dados passam a ficar em um lugar que o ministério não consegue alcançar sozinho.
+
+**2. Só o fornecedor consegue acessá-lo.** Os dados são armazenados em um desenho que só a equipe do fornecedor entende. As exportações deixam campos de fora, ou custam à parte. Toda ligação com outro sistema, como um provedor de pagamentos, um registro civil ou o DHIS2, é construída pelo fornecedor, por meio do fornecedor.
+
+**3. Sair parece arriscado demais.** Ninguém consegue precificar uma migração, porque ninguém fora do fornecedor sabe o que há no sistema. As pessoas que o entendem trabalham para o fornecedor. Mudar a folha de pagamento de uma transferência de renda no meio do ano não é um risco que algum gerente de programa queira assumir.
+
+**4. A próxima licitação é feita sob medida para o atual contratado.** Os requisitos são escritos descrevendo o sistema que o ministério já tem. Só um proponente consegue atendê-los sem uma migração, então só um pode vencer. O ciclo recomeça, com mais dados e mais integrações do que antes.
+
+<Figure
+	src={chainedGate}
+	alt="Um portão mantido fechado com correntes de aço e um cadeado"
+	caption='O aprisionamento raramente é uma decisão única. É uma corrente de pequenas decisões. Foto de John Salvino no <a href="https://unsplash.com/photos/bqGBbLq_yfc">Unsplash</a>'
+/>
+
+## Como quebrá-lo
+
+Estas medidas valem para qualquer fornecedor, inclusive nós. A maioria pode entrar em uma licitação ou em um contrato.
+
+- **Escolha onde o sistema roda.** Peça a opção de hospedar nos seus próprios servidores ou em um data center do governo, mesmo que você comece com a hospedagem do fornecedor. Um sistema que sempre rodou em um único lugar é difícil de mover depois.
+- **Mantenha seus dados em formatos que você consiga ler sem o fornecedor.** Os dados devem ficar em bancos de dados padrão, com estruturas documentadas, para que sua própria equipe, ou outro fornecedor, possa consultá-los diretamente.
+- **Teste a saída antes de precisar dela.** Peça uma exportação completa como parte dos testes de aceitação e carregue-a em outra ferramenta. Uma exportação que nunca foi testada é uma promessa, não um recurso.
+- **Exija interfaces abertas.** APIs documentadas e padrões abertos, como a [Digital Convergence Initiative](https://spdci.org/) para proteção social, o FHIR para saúde e o DHIS2 para relatórios, permitem que o próximo sistema se conecte ao seu sem a ajuda do fornecedor atual.
+- **Desenvolva competências dentro da sua equipe.** Garanta que pessoas do seu lado consigam operar os servidores, ler os dados e acompanhar o que muda. O treinamento de transferência de conhecimento deve estar no contrato, e não ser um detalhe de última hora.
+- **Use código aberto onde fizer sentido.** Ferramentas como DHIS2, KoboToolbox e openIMIS podem ser operadas por qualquer pessoa. Escolhê-las não elimina a necessidade de um bom suporte, mas significa que o suporte é um mercado, e não um monopólio.
+- **Escreva a saída no contrato.** Combine o formato de exportação, o período de transição e quem paga o quê, enquanto todos ainda estão em bons termos.
+
+<Figure
+	src={analyst}
+	alt="Uma mulher de blazer azul trabalhando em um notebook em um escritório movimentado"
+	caption='A melhor proteção contra o aprisionamento são pessoas na sua própria equipe que entendem o sistema. Foto de Akinyemi Gbadamosi no <a href="https://unsplash.com/photos/T_CkxezKRTA">Unsplash</a>'
+/>
+
+## Como construímos o Scolah Compass para isso
+
+O Scolah Compass não é código aberto, então também somos um fornecedor. O que podemos fazer é tornar a saída possível e fazer da permanência uma escolha. Estas são as decisões que tomamos com o [Scolah Compass Platform](https://docs.scolah.com/pt/platform/), que executa o Scolah Compass e outras ferramentas em servidores que pertencem a você.
+
+### Ele roda nos seus servidores
+
+Você escolhe as máquinas: em um data center do ministério, em uma nuvem nacional ou em uma sala de servidores no fim do corredor. As instalações rodam hoje em servidores Docker, e em clusters Kubernetes com a próxima versão do agente. Você pode dar a cada uma o seu próprio endereço web, inclusive um domínio do governo, com HTTPS configurado automaticamente.
+
+Um pequeno programa em cada servidor, o agente, executa instalações e atualizações. Ele só faz conexões de saída, por HTTPS, então você não abre nenhuma porta de entrada para nós. Cada aplicação chega como um bundle assinado de versões fixadas, e o agente recusa qualquer coisa que tenha sido alterada. Sua equipe de segurança pode ver exatamente o que roda e por quê. A [página de segurança](https://docs.scolah.com/pt/platform/security/) detalha o que o agente pode e não pode fazer.
+
+<Figure
+	src={installations}
+	alt="Lista de instalações do Scolah Compass Platform: aplicações de painéis de programa, integração de voluntários e capacitação de equipe rodando nos servidores da própria organização, com seu estado e o último relatório"
+	caption="Cada aplicação nos seus servidores, seu estado e seu último relatório de saúde, em um só portal."
+/>
+
+<Figure
+	src={technician}
+	alt="Um técnico de colete de alta visibilidade trabalhando em um equipamento em um rack de servidores"
+	caption='Seus servidores, sua equipe, suas regras. Foto de Valentin Lacoste no <a href="https://unsplash.com/photos/ufT32_VFS-I">Unsplash</a>'
+/>
+
+### Seus dados ficam com você, em bancos de dados padrão
+
+Os dados das aplicações ficam nos seus servidores, em bancos de dados de código aberto amplamente usados: PostgreSQL, MongoDB e MinIO para arquivos. Nossa plataforma guarda configuração, relatórios de status e números de uso, não os registros dos seus beneficiários. Sua equipe pode fazer backup e consultar os bancos de dados com ferramentas padrão, sem precisar nos pedir.
+
+### A saída dos dados já vem embutida
+
+- **A API pública** permite que outros sistemas leiam dados do Scolah Compass, com chaves limitadas aos dados de que precisam.
+- **Exportações em CSV e Excel** estão disponíveis nas principais listas, como beneficiários, domicílios e programas.
+- **O [Scolah Compass Exchange](https://docs.scolah.com/pt/exchange/)** move registros entre o Scolah Compass e outros sistemas, incluindo DHIS2, servidores FHIR e bancos de dados, sem código personalizado da nossa parte.
+- **A recuperação de desastres**, com a próxima versão do agente, mantém uma cópia de espera em um segundo servidor à sua escolha. Os backups vão para um bucket compatível com S3 que você controla, criptografados com uma senha que você define.
+
+<Figure
+	src={exchangeChannel}
+	alt="Um canal do Scolah Compass Exchange em seu canvas: eventos de beneficiários filtrados, campos mapeados e registros criados em um servidor compartilhado de prontuários de saúde FHIR"
+	caption="Um canal do Exchange enviando beneficiários do Scolah Compass para um servidor de prontuários de saúde FHIR, construído sem código personalizado."
+/>
+
+### As outras ferramentas ficam ao lado das nossas, não atrás
+
+A mesma plataforma instala aplicações de código aberto amplamente usadas: DHIS2, openIMIS, UNICEF HOPE, KoboToolbox, OpenMRS, Metabase e Moodle, entre outras. São os projetos de código aberto publicados por suas comunidades, e continuam sendo seus para operar com ou sem a gente. Lançamos nosso próprio mecanismo de correspondência de registros, o [Kinlink](https://github.com/teamscolah/kinlink), como código aberto pelo mesmo motivo: a correspondência de beneficiários entre programas não deveria depender de um único fornecedor.
+
+<Figure
+	src={catalog}
+	alt="Catálogo de aplicações do Scolah Compass Platform: KoboToolbox, Metabase, Scolah Compass, DHIS2, LiteLLM, Keycloak, Moodle e openIMIS, a maioria gratuita e de código aberto"
+	caption="O catálogo: ferramentas de código aberto são instaladas ao lado do Scolah Compass, nos mesmos servidores."
+/>
+
+## Onde ainda temos as chaves
+
+Ser claro sobre isso importa mais do que qualquer recurso acima.
+
+- **O próprio Scolah Compass é um software nosso.** Novas versões, correções e suporte vêm de nós.
+- **As atualizações e o portal de gestão vêm de nós.** Sua equipe pode operar os servidores e os bancos de dados, mas a mudança para uma nova versão do Scolah Compass passa pela nossa plataforma.
+
+É por isso que incentivamos você a nos cobrar a mesma lista de verificação que cobraria de qualquer outro fornecedor. Peça uma exportação completa durante os testes de aceitação. Carregue-a em outro lugar. Coloque os termos de transição no contrato. Um fornecedor confiante de que você vai querer ficar não deveria se importar em facilitar a sua saída.
+
+## Entre em contato
+
+Se você está planejando um registro, um sistema de informação gerencial ou uma licitação para um deles, e quer conversar sobre hospedagem, propriedade dos dados ou termos de saída, teremos prazer em ajudar, mesmo que o sistema escolhido não seja o nosso. A [documentação do Scolah Compass Platform](https://docs.scolah.com/pt/platform/) cobre servidores, instalações e segurança em detalhes.

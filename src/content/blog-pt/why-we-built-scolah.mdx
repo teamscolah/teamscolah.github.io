@@ -1,0 +1,87 @@
+---
+title: 'Por que criamos o Scolah'
+description: 'O dia de uma criança não deveria viver em um grupo de mensagens, e o apoio a uma família não deveria ficar espalhado em três planilhas. Eis o problema que nos propusemos a resolver e as escolhas de engenharia que surgiram dele.'
+pubDate: '2026-11-21'
+heroImage: '../../assets/blog/why-we-built-scolah/children-walking-to-school.jpg'
+heroAlt: 'Uma fila de crianças de uniforme escolar caminhando por uma estrada'
+heroCredit: 'Foto de CLINTON MWEBAZE no <a href="https://unsplash.com/photos/mdtPpluokWE">Unsplash</a>'
+tags: ['Empresa', 'Produto']
+---
+
+import Figure from '../../components/Figure.astro';
+import classroom from '../../assets/blog/why-we-built-scolah/classroom-young.jpg';
+import fieldWorkers from '../../assets/blog/why-we-built-scolah/field-workers-phone.jpg';
+
+Boas-vindas ao blog de engenharia do Scolah. Antes de escrevermos sobre rótulos do Loki e sincronização offline, vamos explicar por que tudo isso existe.
+
+## Tudo começou com o dia de uma criança
+
+Pergunte a um pai ou mãe como foi o dia do filho na creche e a resposta geralmente está em algum lugar no grupo de WhatsApp da turma. Ela fica entre outras duzentas mensagens, algumas fotos borradas e um lembrete sobre mensalidades. Uma temperatura é mencionada na hora da saída e esquecida. Um bilhete vai para casa na mochila e fica na mochila. Quem perdeu uma semana não tem como se atualizar.
+
+Para os professores é pior. Eles digitam a mesma atualização no grupo, repetem no portão, anotam em um caderno e depois respondem a perguntas às nove da noite.
+
+Nada disso é culpa de ninguém. Os grupos de mensagens viraram o padrão porque todo mundo já tem um. Eles simplesmente nunca foram feitos para guardar o registro de uma criança.
+
+Por isso criamos o Scolah como **um registro tranquilo das pessoas de quem uma família cuida**. As famílias o mantêm em casa, e é gratuito para elas. Quando uma escola entra, o que acontece em sala de aula chega à mesma linha do tempo que a família já mantém: chegadas, refeições, sonecas, temperatura, atividades e fotos. O professor registra uma vez para a turma toda, e cada família vê o registro do seu próprio filho.
+
+<Figure
+	src={classroom}
+	alt="Uma professora diante de um quadro-negro com alunos pequenos levantando a mão"
+	caption='A escola escreve uma vez, e cada família lê o dia do seu próprio filho. Foto de Elise Gaumier no <a href="https://unsplash.com/photos/NXGwIabbhSk">Unsplash</a>'
+/>
+
+## Depois encontramos o mesmo problema em escala muito maior
+
+Enquanto construíamos para escolas, continuávamos encontrando quem cuida das famílias quando a situação é mais difícil: assistentes sociais, gestores de casos e as ONGs e agências governamentais que executam programas de proteção social.
+
+As ferramentas deles pareciam familiares. Uma ficha de cadastro em papel. Uma planilha em três versões. Um grupo de WhatsApp para atualizações de campo. Um livro de pagamentos que só o responsável financeiro consegue ler. Nenhuma delas conversa com as outras.
+
+O que está em jogo é maior. Uma família cadastrada duas vezes pode receber duas vezes. Quando um assistente social sai, meses de anotações de visitas podem sair com ele. E a lacuna é enorme: a OIT estima que [3,8 bilhões de pessoas](https://www.ilo.org/publications/flagship-reports/world-social-protection-report-2024-26-universal-social-protection-climate) ainda não têm nenhuma proteção social.
+
+A maior parte dos softwares de gestão de casos pressupõe boa conectividade, um único escritório e casos que se encerram em dias. A proteção social acontece em vilarejos sem sinal, com agentes de campo que raramente veem uma mesa, em casos que ficam abertos por anos.
+
+Assim nasceu o **Scolah Compass**. É um cadastro social e sistema de gestão de casos e, em torno dele, construímos o **Scolah Compass Resources** para orçamentos, subsídios e estoque, o **Scolah Compass Exchange** para movimentar dados entre o Compass e os sistemas ao redor, e o **Scolah Compass Platform** para executar toda a suíte nos servidores da própria agência.
+
+<Figure
+	src={fieldWorkers}
+	alt="Dois trabalhadores de campo olhando o celular em uma estrada rural"
+	caption='O trabalho de campo acontece onde o sinal é mais fraco, então o software precisa funcionar primeiro ali. Foto de Stephen Tettey Atsu no <a href="https://unsplash.com/photos/YozVLdi-9Pw">Unsplash</a>'
+/>
+
+## Duas famílias de produtos, uma só base
+
+O Scolah e o Scolah Compass atendem pessoas muito diferentes, mas por baixo compartilham muita coisa. Isso é deliberado.
+
+<Figure
+	src="/images/why-we-built-scolah/product-family.svg"
+	alt="Diagrama: o Scolah para famílias e escolas e a suíte Scolah Compass para programas de proteção social, ambos construídos sobre um único login, suporte a sinal fraco, três idiomas e a escolha entre hospedagem pela Scolah ou autohospedagem"
+	caption="Duas famílias de produtos sobre uma base compartilhada."
+	wide
+/>
+
+## Os princípios que moldaram a engenharia
+
+Algumas decisões vieram diretamente dos problemas acima, e a maior parte do que escreveremos aqui decorre delas.
+
+**O registro é o produto.** Para uma família, esse registro é a linha do tempo de uma criança. Para um programa, é uma família beneficiária, seus casos, visitas e pagamentos. Todo o resto é uma visão sobre esse registro. Isso nos levou cedo a históricos somente de acréscimo e trilhas de auditoria, porque um registro em que as pessoas confiam por anos precisa dizer o que mudou, quando e por quem.
+
+**A rede é a exceção.** Uma visita está concluída quando o agente de campo fecha o aplicativo, não quando ele encontra sinal à noite. Formulários, fotos, pontos de GPS e assinaturas ficam em fila no dispositivo e sincronizam depois, e os conflitos são resolvidos e registrados em vez de serem jogados para o usuário.
+
+**Executar onde o cliente precisa.** Alguns clientes querem que hospedemos tudo. Ministérios e grandes agências costumam precisar que os dados permaneçam em servidores que eles controlam. Entregamos a mesma suíte das duas formas, e por isso construímos nosso próprio instalador, um agente que roda nos servidores dos clientes, pacotes de aplicação assinados e uma recuperação de desastres que os próprios clientes podem executar.
+
+**Uma identidade, permissões separadas.** As pessoas fazem login uma vez em toda a família de produtos, mas cada produto mantém seus próprios papéis. Ser responsável em um aplicativo não dá acesso a nada em um sistema de gestão de casos, e essa fronteira precisa se sustentar por construção, não por convenção.
+
+**Feito para quem o usa.** Tudo é entregue em inglês, francês e português brasileiro. O aplicativo para famílias é gratuito para elas, e só as escolas pagam.
+
+## Sobre o que vamos escrever aqui
+
+Este blog é onde a equipe compartilha como construímos e operamos tudo isso. Espere posts sobre:
+
+- **Operar software que não controlamos totalmente.** Rodar em hardware do cliente muda a forma de implantar, atualizar, observar e recuperar.
+- **Dados offline-first.** Sincronização, resolução de conflitos e como manter consistente um registro de longa duração em celulares que ficam offline por dias.
+- **Multilocação.** Manter agências, escolas e famílias devidamente separadas, do gateway até o banco de dados.
+- **As partes pouco glamorosas.** Migrações, assinatura, publicações nas lojas de aplicativos e as armadilhas em que caímos pelo caminho.
+
+O próximo post é um bom exemplo. Ele fala sobre [como enxergamos dentro dos nossos sistemas](/pt/blog/observability-at-scolah/), dos serviços na nossa nuvem aos agentes em servidores no data center de um ministério.
+
+Obrigado por ler. Se você trabalha com problemas parecidos, adoraríamos conversar com você no [GitHub](https://github.com/teamscolah).

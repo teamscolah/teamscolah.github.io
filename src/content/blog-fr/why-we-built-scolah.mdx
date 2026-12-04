@@ -1,0 +1,87 @@
+---
+title: 'Pourquoi nous avons créé Scolah'
+description: 'La journée d’un enfant ne devrait pas vivre dans un groupe de discussion, et l’aide apportée à une famille ne devrait pas se répartir sur trois tableurs. Voici le problème que nous avons voulu résoudre, et les choix d’ingénierie qui en ont découlé.'
+pubDate: '2026-11-21'
+heroImage: '../../assets/blog/why-we-built-scolah/children-walking-to-school.jpg'
+heroAlt: 'Une file d’enfants en uniforme scolaire marchant le long d’une route'
+heroCredit: 'Photo de CLINTON MWEBAZE sur <a href="https://unsplash.com/photos/mdtPpluokWE">Unsplash</a>'
+tags: ['Entreprise', 'Produit']
+---
+
+import Figure from '../../components/Figure.astro';
+import classroom from '../../assets/blog/why-we-built-scolah/classroom-young.jpg';
+import fieldWorkers from '../../assets/blog/why-we-built-scolah/field-workers-phone.jpg';
+
+Bienvenue sur le blog d’ingénierie de Scolah. Avant de parler d’étiquettes Loki et de synchronisation hors ligne, voici pourquoi tout cela existe.
+
+## Tout a commencé par la journée d’un enfant
+
+Demandez à un parent comment s’est passée la journée de son enfant à la crèche : la réponse se trouve généralement quelque part dans le groupe WhatsApp de la classe. Elle est noyée entre deux cents autres messages, quelques photos floues et un rappel de frais de scolarité. Une température est mentionnée à la sortie, puis oubliée. Un mot part à la maison dans un cartable et y reste. Un parent qui a manqué une semaine n’a aucun moyen de rattraper son retard.
+
+Les enseignants sont encore moins bien lotis. Ils saisissent la même information dans le groupe, la répètent au portail, l’écrivent dans un cahier, puis répondent à des questions à neuf heures du soir.
+
+Rien de tout cela n’est la faute de quiconque. Les groupes de discussion sont devenus la norme parce que tout le monde en a déjà un. Ils n’ont simplement jamais été conçus pour conserver le dossier d’un enfant.
+
+Nous avons donc conçu Scolah comme **un registre serein des personnes dont une famille prend soin**. Les familles le gardent chez elles, gratuitement. Lorsqu’une école le rejoint, ce qui se passe en classe arrive sur la chronologie que la famille tient déjà : arrivées, repas, siestes, température, activités et photos. L’enseignant l’enregistre une seule fois pour toute la classe, et chaque famille voit l’entrée concernant son propre enfant.
+
+<Figure
+	src={classroom}
+	alt="Une enseignante devant un tableau noir avec de jeunes élèves qui lèvent la main"
+	caption='L’école écrit une fois, et chaque famille lit la journée de son propre enfant. Photo de Elise Gaumier sur <a href="https://unsplash.com/photos/NXGwIabbhSk">Unsplash</a>'
+/>
+
+## Puis nous avons rencontré le même problème à bien plus grande échelle
+
+En construisant pour les écoles, nous n’avons cessé de croiser ceux qui accompagnent les familles lorsque la situation est plus difficile : travailleurs sociaux, gestionnaires de dossiers, ainsi que les ONG et les agences gouvernementales qui conduisent des programmes de protection sociale.
+
+Leurs outils nous étaient familiers. Un formulaire d’admission papier. Un tableur en trois versions. Un groupe WhatsApp pour les mises à jour du terrain. Un registre des paiements que seul le responsable financier peut lire. Aucun de ces outils ne communique avec les autres.
+
+Les enjeux sont plus élevés. Un ménage enregistré deux fois peut être payé deux fois. Quand un travailleur social s’en va, des mois de notes de visite peuvent partir avec lui. Et l’écart est immense : l’OIT estime que [3,8 milliards de personnes](https://www.ilo.org/publications/flagship-reports/world-social-protection-report-2024-26-universal-social-protection-climate) n’ont encore aucune protection sociale.
+
+La plupart des logiciels de gestion de dossiers supposent une bonne connectivité, un seul bureau et des dossiers qui se closent en quelques jours. La protection sociale, elle, s’exerce dans des villages sans réseau, avec des agents de terrain qui voient rarement un bureau, sur des dossiers qui restent ouverts pendant des années.
+
+C’est ainsi qu’est né **Scolah Compass**. C’est un registre social et un système de gestion de dossiers, autour duquel nous avons construit **Scolah Compass Resources** pour les budgets, les subventions et les stocks, **Scolah Compass Exchange** pour échanger des données entre Compass et les systèmes qui l’entourent, et **Scolah Compass Platform** pour exploiter l’ensemble de la suite sur les propres serveurs d’une agence.
+
+<Figure
+	src={fieldWorkers}
+	alt="Deux travailleurs de terrain consultant leur téléphone sur une route rurale"
+	caption='Le travail de terrain se fait là où le signal est le plus faible, le logiciel doit donc fonctionner d’abord là-bas. Photo de Stephen Tettey Atsu sur <a href="https://unsplash.com/photos/YozVLdi-9Pw">Unsplash</a>'
+/>
+
+## Deux familles de produits, un socle commun
+
+Scolah et Scolah Compass s’adressent à des personnes très différentes, mais ils partagent beaucoup de choses en profondeur. C’est voulu.
+
+<Figure
+	src="/images/why-we-built-scolah/product-family.svg"
+	alt="Schéma : Scolah pour les familles et les écoles, et la suite Scolah Compass pour les programmes de protection sociale, tous deux bâtis sur une connexion unique, la prise en charge des signaux faibles, trois langues et le choix entre hébergement par Scolah ou auto-hébergement"
+	caption="Deux familles de produits sur un socle commun."
+	wide
+/>
+
+## Les principes qui ont façonné l’ingénierie
+
+Quelques décisions découlent directement des problèmes ci-dessus, et l’essentiel de ce dont nous parlerons ici en procède.
+
+**Le dossier est le produit.** Pour une famille, ce dossier est la chronologie d’un enfant. Pour un programme, c’est un ménage, ses dossiers, ses visites et ses paiements. Tout le reste n’est qu’une vue sur ce dossier. Cela nous a conduits très tôt vers des historiques en ajout seul et des pistes d’audit, car un dossier sur lequel on s’appuie pendant des années doit dire ce qui a changé, quand et par qui.
+
+**Le réseau est l’exception.** Une visite est terminée quand l’agent de terrain ferme l’application, pas quand il trouve du signal le soir. Les formulaires, photos, points GPS et signatures sont mis en file d’attente sur l’appareil et synchronisés plus tard ; les conflits sont résolus et consignés plutôt que renvoyés à l’utilisateur.
+
+**L’exécuter là où le client en a besoin.** Certains clients veulent que nous hébergions tout. Les ministères et les grandes agences exigent souvent que les données restent sur des serveurs qu’ils contrôlent. Nous livrons la même suite des deux façons, c’est pourquoi nous développons notre propre installateur, un agent qui s’exécute sur les serveurs des clients, des paquets applicatifs signés et une reprise après sinistre que les clients peuvent exécuter eux-mêmes.
+
+**Une seule identité, des permissions distinctes.** Les personnes se connectent une seule fois dans toute la famille de produits, mais chaque produit conserve ses propres rôles. Être parent dans une application ne donne rien dans un système de gestion de dossiers, et cette frontière doit tenir par construction, pas par convention.
+
+**Conçu pour ceux qui l’utilisent.** Tout est proposé en anglais, en français et en portugais brésilien. L’application familiale est gratuite pour les familles ; seules les écoles paient.
+
+## Ce dont nous parlerons ici
+
+Ce blog est l’endroit où l’équipe partage la façon dont nous construisons et exploitons tout cela. Attendez-vous à des articles sur :
+
+- **L’exploitation de logiciels que nous ne maîtrisons pas entièrement.** Fonctionner sur le matériel des clients change la manière de déployer, de mettre à jour, d’observer et de restaurer.
+- **Les données hors ligne d’abord.** Synchronisation, résolution des conflits et maintien de la cohérence d’un dossier de longue durée sur des téléphones hors ligne pendant des jours.
+- **La multilocation.** Séparer correctement agences, écoles et familles, de la passerelle jusqu’à la base de données.
+- **Les parties peu glorieuses.** Migrations, signature, publications sur les boutiques d’applications et les pièges dans lesquels nous sommes tombés en chemin.
+
+Le prochain article en est un bon exemple. Il porte sur [la façon dont nous voyons à l’intérieur de nos systèmes](/fr/blog/observability-at-scolah/), des services de notre cloud aux agents installés sur des serveurs dans le centre de données d’un ministère.
+
+Merci de votre lecture. Si vous travaillez sur des problèmes similaires, nous serions ravis d’échanger avec vous sur [GitHub](https://github.com/teamscolah).

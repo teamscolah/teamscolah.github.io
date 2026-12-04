@@ -1,0 +1,182 @@
+---
+title: 'Por dentro do Scolah: OpenTelemetry, Prometheus, Loki, Tempo e Grafana'
+description: 'Como observamos os serviços da nossa nuvem e os agentes em servidores de clientes com um único pipeline OpenTelemetry e o Grafana Alloy, e as armadilhas que falharam em silêncio.'
+pubDate: '2026-11-22'
+heroImage: '../../assets/blog/observability/server-room.jpg'
+heroAlt: 'Racks de servidores com cabos de rede em uma sala de servidores'
+heroCredit: 'Foto de Kevin Ache no <a href="https://unsplash.com/photos/2JJ3wBHu4_0">Unsplash</a>'
+tags: ['Engenharia', 'Observabilidade']
+---
+
+import Figure from '../../components/Figure.astro';
+
+A maioria dos textos sobre observabilidade supõe que você é dono de todas as máquinas que monitora. Não é o nosso caso. Parte do Scolah roda em nossos clusters Kubernetes, e parte roda em servidores no data center de um cliente, gerenciados por um agente que nós entregamos, mas em hardware e redes que não controlamos.
+
+Isso moldou quase todas as decisões abaixo. Este post cobre a stack que operamos hoje, um punhado de armadilhas que falharam **em silêncio** (as piores) e para onde pretendemos levá-la.
+
+## As restrições
+
+Três fatores tornaram isso mais do que simplesmente “instalar a stack do Grafana”.
+
+1. **Dois tipos de fonte de telemetria.** Serviços Spring Boot que nós implantamos e agentes em máquinas de clientes que se comunicam conosco pela internet pública, muitas vezes por links lentos ou com tráfego limitado.
+2. **As mesmas respostas em todos os ambientes.** O notebook de um desenvolvedor, nossos clusters e uma instalação auto-hospedada devem usar os mesmos dashboards e as mesmas regras de alerta, não três cópias que divergem.
+3. **A telemetria nunca pode ser uma dependência.** Um serviço precisa conseguir iniciar e rodar bem sem ter para onde enviar telemetria. Uma queda na stack de monitoramento não pode virar uma queda no produto.
+
+## A stack
+
+Padronizamos o **OpenTelemetry (OTLP)** como o único formato de transmissão que o nosso próprio código fala. Tudo o que fica atrás do coletor pode mudar sem tocar em nenhuma aplicação.
+
+<Figure
+	src="/images/observability/pipeline.svg"
+	alt="Diagrama: serviços de backend e agentes de servidor enviam OTLP a um OpenTelemetry Collector, que distribui métricas para o Prometheus, logs para o Loki e traces para o Tempo. O Grafana Alloy envia a saída padrão dos pods ao Loki. O Grafana lê os três e o Prometheus aciona o Alertmanager."
+	caption="O pipeline hoje. Os caminhos azuis são OTLP; os cinzas são todo o resto."
+	wide
+/>
+
+| Sinal        | Armazenamento | Por quê                                                                              |
+| ------------ | ------------- | ------------------------------------------------------------------------------------ |
+| Métricas     | Prometheus    | As regras de alerta ficam junto dos dados; o ecossistema Kubernetes espera por ele   |
+| Logs         | Loki          | Barato de manter, indexa apenas rótulos, aceita OTLP nativamente                     |
+| Traces       | Tempo         | Baseado em armazenamento de objetos; o Grafana salta de uma linha de log para o trace |
+| Visualização | Grafana       | Um único painel para os três, com correlação entre traces e logs                     |
+
+O coletor em si é deliberadamente simples: receber OTLP, agrupar em lotes, adicionar um pouco de contexto, distribuir.
+
+```yaml
+receivers:
+  otlp:
+    protocols:
+      http: {}
+      grpc: {}
+
+processors:
+  batch: {}
+
+exporters:
+  prometheus:
+    endpoint: 0.0.0.0:8889
+    resource_to_telemetry_conversion:
+      enabled: true
+  otlphttp/loki:
+    endpoint: http://loki:3100/otlp
+  otlp/tempo:
+    endpoint: tempo:4317
+
+service:
+  pipelines:
+    metrics: { receivers: [otlp], processors: [batch], exporters: [prometheus] }
+    logs:    { receivers: [otlp], processors: [batch], exporters: [otlphttp/loki] }
+    traces:  { receivers: [otlp], processors: [batch], exporters: [otlp/tempo] }
+```
+
+Como cada aplicação só sabe “enviar OTLP para esta URL”, trocar um backend (por exemplo, por um fornecedor hospedado para um cliente que já paga por um) é uma mudança de exportador em um único arquivo.
+
+## Uma dependência por serviço
+
+Cada serviço de backend recebe traces, métricas do Prometheus e logs JSON estruturados de uma única biblioteca compartilhada. Adicioná-la é uma linha em um arquivo de build, e os padrões são os mesmos em todo lugar: os mesmos campos de log, a mesma propagação de traces, os mesmos endpoints de saúde e de métricas.
+
+O padrão mais importante é o que não faz nada. **Sem endpoint OTLP configurado, a exportação fica desligada.** Um desenvolvedor rodando um serviço a partir da IDE não precisa de coletor, e nada fica tentando reenviar no vazio. A produção o liga apenas por configuração.
+
+Os agentes nos servidores dos clientes seguem a mesma regra, com um detalhe: eles não carregam suas próprias configurações de telemetria. O plano de controle entrega a cada agente o seu endpoint OTLP na resposta regular de heartbeat, então podemos apontar uma frota inteira para outro lugar, ou desligá-la, sem entrar em nenhuma máquina de cliente. Todo sinal enviado por um agente é marcado com a instalação e o cliente de onde veio, de modo que um alerta aponta o site em vez de um endereço IP.
+
+## Dashboards e alertas como código
+
+Os dashboards são JSON no git, não cliques em uma interface. O mesmo arquivo é provisionado automaticamente na stack local de Docker Compose e, empacotado como um ConfigMap, nos clusters, onde o GitOps o assume.
+
+O detalhe que faz isso funcionar é **fixar os UIDs das fontes de dados**. Um dashboard se refere às suas fontes de dados por UID. Se cada ambiente gera os seus, o mesmo JSON quebra em todos os ambientes, exceto naquele de onde foi exportado. Damos ao Prometheus, ao Loki e ao Tempo UIDs fixos em todo lugar, então um único arquivo de dashboard funciona em todos eles.
+
+O alerta vive no pipeline, não no produto. Nossos portais de administração têm visões de saúde para observar; as regras do Prometheus e o Alertmanager servem para acionar alguém. Alertas críticos acionam uma pessoa; avisos vão para um resumo.
+
+## Cinco armadilhas que falharam em silêncio
+
+Nenhuma delas gerou um erro. Cada uma simplesmente produziu *menos dados do que imaginávamos*, o que é muito mais difícil de perceber do que uma falha.
+
+### 1. Rótulos de stream do Loki versus metadados estruturados
+
+O Loki 3 aceita logs OTLP nativamente, o que é ótimo, mas não transforma todo atributo de recurso em rótulo. Por padrão, apenas um pequeno conjunto, como `service_name`, vira **rótulos de stream indexados**. Todo o resto é armazenado como **metadados estruturados** em cada linha.
+
+<Figure
+	src="/images/observability/loki-labels.svg"
+	alt="Diagrama: um registro de log OTLP cujo nome de serviço vira um rótulo de stream indexado do Loki, enquanto o nome do servidor, o nome da organização e a severidade viram metadados estruturados"
+	caption="Apenas alguns atributos viram rótulos de stream. O resto viaja com a linha."
+	wide
+/>
+
+Nossos primeiros dashboards colocavam tudo no seletor de stream, e os painéis voltavam vazios. Não era um erro, apenas nada. A correção é selecionar pelos rótulos que você tem e filtrar o resto no pipeline:
+
+```text
+# Returns nothing: server_name is not a stream label
+{service_name="agent", server_name=~"$server"}
+
+# Works: select the stream, then filter on structured metadata
+{service_name="agent"} | server_name=~"$server" | severity_text=~"$level"
+```
+
+Há uma segunda armadilha, mais sutil, na variável de template. Com uma opção “All” igual a `.+`, as linhas em que o campo está **ausente** são filtradas, então um agente que ainda não informou sua organização some do dashboard. Justamente o agente que você mais quer ver. Usar `.*` como valor de “All” os mantém.
+
+### 2. Cardinalidade pertence a logs e traces, não a métricas
+
+Somos multi-inquilino, e é tentador colocar o inquilino em toda métrica. Não faça isso. Cada valor de rótulo distinto é uma nova série temporal no Prometheus, e os inquilinos crescem sem limite. Colocamos o contexto de inquilino e de cliente em **logs e traces**, onde a alta cardinalidade é barata, e mantemos os rótulos das métricas em conjuntos pequenos e limitados: serviço, resultado, operação.
+
+### 3. Contexto capturado antes de existir
+
+Adicionamos o contexto da requisição, como a qual inquilino ela pertence, aos traces e logs com um filtro de servlet. Esse filtro rodava *antes* do filtro que descobria o inquilino. Assim ele lia um valor vazio, e o rótulo do inquilino simplesmente nunca aparecia. Nenhuma exceção, nenhum aviso.
+
+A correção foi tornar configurável a posição do filtro de enriquecimento e executá-lo depois da resolução do inquilino nos serviços que precisam disso. Não reordenamos o filtro do inquilino, que fica ao lado da autenticação em um caminho de requisição multi-inquilino. A lição que tiramos: **para tudo que enriquece telemetria, escreva um teste que verifique que o campo realmente está lá.**
+
+### 4. Uma configuração de scrape que não casava com nada
+
+Um `ServiceMonitor` do Prometheus Operator seleciona **Services** pelos seus rótulos, não pods. Um dos nossos Services gerados trazia o rótulo da aplicação apenas no seletor de pods, e não nos seus próprios metadados. O ServiceMonitor não casava com nada, o Prometheus não coletava nada, e nada reclamava.
+
+Agora temos um teste que verifica que o seletor de um ServiceMonitor é um subconjunto dos rótulos do Service alvo. São algumas linhas de código de teste.
+
+### 5. Uma porta que nunca respondia
+
+Um chart Helm declarava a porta do contêiner, o Service e as probes em uma porta, enquanto a aplicação escutava em outra. As probes nunca passariam e o scrape nunca teria sucesso. Sempre que adicionamos um chart hoje, conferimos se a porta do Service, a porta de destino e as três portas de probe coincidem com a porta em que a aplicação realmente escuta.
+
+## Logs de contêineres com o Grafana Alloy
+
+Nem tudo fala OTLP. Componentes de terceiros, sidecars e qualquer coisa que apenas escreva na saída padrão ainda precisam ter seus logs no Loki. Para esses, rodamos o **Grafana Alloy** como um DaemonSet: ele descobre os pods pela API do Kubernetes, acompanha os logs dos contêineres e os envia ao Loki com os mesmos rótulos que os nossos logs OTLP usam, de modo que uma única consulta cobre os dois.
+
+O núcleo é pequeno:
+
+```hcl
+discovery.kubernetes "pods" {
+  role = "pod"
+}
+
+loki.source.kubernetes "pods" {
+  targets    = discovery.kubernetes.pods.targets
+  forward_to = [loki.write.default.receiver]
+}
+
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
+```
+
+O modelo de componentes do Alloy foi o que nos convenceu. Cada bloco é um componente tipado com entradas e saídas explícitas, então a configuração se lê como o diagrama do pipeline acima, e não como uma parede de regras de relabeling, e você pode inspecionar o estado em tempo real de cada componente na interface embutida.
+
+## O que vem a seguir: um só agente
+
+Hoje o Alloy cuida dos logs de contêineres e um OpenTelemetry Collector independente cuida do OTLP. O Alloy também traz componentes do OpenTelemetry (`otelcol.receiver.otlp`, `otelcol.exporter.*`), então poderia assumir também o trabalho do coletor.
+
+<Figure
+	src="/images/observability/alloy-next.svg"
+	alt="Diagrama: hoje o Grafana Alloy coleta logs de contêineres e um OpenTelemetry Collector recebe OTLP; no futuro, o Alloy pode fazer as duas coisas"
+	caption="As aplicações e os agentes não mudam em nenhum dos casos."
+	wide
+/>
+
+Só faremos essa troca se o Alloy igualar o coletor no nosso tráfego real. De qualquer forma, o contrato com nossas aplicações e agentes não muda: eles falam OTLP puro, e o que fica atrás do endpoint é problema nosso.
+
+## Lições
+
+- **Escolha um único formato de transmissão e esconda tudo atrás dele.** OTLP em todo lugar significou que mudanças de backend nunca tocaram o código das aplicações.
+- **Deixe a telemetria opcional por padrão.** Sem endpoint, sem exportação, e o monitoramento nunca poderá derrubar o produto.
+- **Envie a configuração pelo plano de controle** quando você não é dono das máquinas.
+- **Trate “sem dados” como um bug.** Cada armadilha acima apareceu como um painel vazio, não como um erro. Teste se os rótulos existem, se os seletores casam e se as portas se alinham.
+
+Se você está rodando OpenTelemetry em uma infraestrutura que não controla por completo, adoraríamos trocar experiências. Encontre-nos no [GitHub](https://github.com/teamscolah).

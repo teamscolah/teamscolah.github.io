@@ -1,11 +1,9 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-type Props = HTMLAttributes<'a'>;
+type Props = HTMLAttributes<'a'> & { active?: boolean };
 
-const { href, class: className, ...props } = Astro.props;
-const path = Astro.url.pathname;
-const isActive = href === '/' ? path === '/' || path.startsWith('/blog') : path.startsWith(String(href));
+const { href, class: className, active: isActive = false, ...props } = Astro.props;
 ---
 
 <a href={href} class:list={[className, { active: isActive }]} {...props}>

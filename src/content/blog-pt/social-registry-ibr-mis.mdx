@@ -1,0 +1,119 @@
+---
+title: 'Cadastros sociais, registros de beneficiários e sistemas de informação de programa: três sistemas, uma só família'
+description: 'Licitações pedem "um MIS" ou "um cadastro social" como se fossem a mesma coisa. Eles respondem a perguntas diferentes sobre pessoas diferentes. Veja como distingui-los e como o Scolah Compass desempenha cada um desses papéis.'
+pubDate: '2026-11-23'
+heroImage: '../../assets/blog/registries/team-planning-table.jpg'
+heroAlt: 'Cinco colegas em uma reunião de planejamento ao redor de uma mesa de conferência branca'
+heroCredit: 'Foto de Ninthgrid no <a href="https://unsplash.com/photos/AekHsx1SxXQ">Unsplash</a>'
+tags: ['Produto', 'Proteção social']
+---
+
+import Figure from '../../components/Figure.astro';
+import household from '../../assets/blog/registries/household.png';
+import journey from '../../assets/blog/registries/journey.png';
+import programmes from '../../assets/blog/registries/programmes.png';
+
+Joyce Osei está registrada em um programa de transferência de renda, em um programa de nutrição de uma ONG e em um programa de alimentação escolar: três vezes, de três maneiras diferentes. Quem é responsável por saber que as três são a mesma menina?
+
+A resposta honesta é que depende de qual sistema se tem em mente. Quem trabalha com proteção social fala em **cadastro social**, **registro integrado de beneficiários** e **sistema de informação de gestão (MIS) de programa**. As licitações muitas vezes pedem um quando querem outro, e os fornecedores muitas vezes respondem "sim" aos três. São sistemas diferentes, que respondem a perguntas diferentes sobre grupos de pessoas diferentes.
+
+## Três perguntas, três sistemas
+
+A referência mais clara é o [*Sourcebook on the Foundations of Social Protection Delivery Systems*](https://openknowledge.worldbank.org/handle/10986/34044) do Banco Mundial (Lindert e outros, 2020). Ele descreve uma cadeia de entrega que todo programa segue de alguma forma: **avaliar** quem precisa de ajuda, **inscrever** quem se qualifica, **fornecer** benefícios e serviços e **gerenciar** cada beneficiário ao longo do tempo. Cada um dos três sistemas ocupa um lugar diferente nessa cadeia.
+
+<Figure
+	src="/images/registries/delivery-chain.svg"
+	alt="Diagrama: a cadeia de entrega vai de avaliar, inscrever, fornecer a gerenciar. O cadastro social cobre a avaliação, o MIS de cada programa cobre da inscrição à gestão, e o registro integrado de beneficiários lê todos os MIS dos programas"
+	caption="O cadastro social alimenta os programas, cada programa opera seu próprio MIS, e o registro de beneficiários lê todos eles."
+	wide
+/>
+
+| | Cadastro social | Registro integrado de beneficiários | MIS de programa |
+|---|---|---|---|
+| **A pergunta** | Quem *poderia* se qualificar? | Quem *recebe* o quê, de quais programas? | Como *este* programa é executado? |
+| **Quem está nele** | Todos os registrados, inclusive quem não recebe nada | Pessoas inscritas em pelo menos um programa | Beneficiários de um único programa |
+| **Principais funções** | Busca ativa, cadastramento, dados das famílias, avaliação de necessidades | Sobreposições e lacunas entre programas, coordenação, relatórios | Inscrição, pagamentos, gestão de casos, desligamentos |
+| **Como costuma falhar** | Os dados ficam desatualizados entre uma rodada de pesquisa e outra | Cada programa escreve os nomes de um jeito, e as sobreposições passam despercebidas | Cada programa constrói o seu, sem ligação com os demais |
+
+**Um cadastro social** trata do potencial. Ele guarda informações sobre famílias que se registraram, ou foram pesquisadas, independentemente de algum programa vir a inscrevê-las. Seu principal produto é uma avaliação de necessidades e condições de vida, muitas vezes uma pontuação de teste de meios indireto (proxy means test), que os programas usam para decidir a elegibilidade. Um bom cadastro social atende a vários programas ao mesmo tempo.
+
+**Um MIS de programa** (o Sourcebook o chama de sistema de gestão de operações de beneficiários) opera um único programa. Ele registra quem foi inscrito e por quê, calcula o que cada pessoa tem a receber, envia pagamentos, acompanha visitas e condicionalidades e decide quando alguém sai. É onde assistentes sociais e responsáveis financeiros passam o dia.
+
+**Um registro integrado de beneficiários** lê todos os MIS dos programas. Ele responde a perguntas que nenhum programa consegue responder sozinho: esta família recebe três transferências enquanto os vizinhos não recebem nenhuma? Quanto chegou a este distrito no último trimestre, somando todos os programas? Seus usuários são coordenadores, planejadores e auditores, e não equipes de campo.
+
+## Por que os países acabam com os três, e com lacunas entre eles
+
+A ordem em que as coisas costumam acontecer explica a maior parte dos problemas.
+
+Os programas vêm primeiro, e cada um compra ou constrói seu próprio MIS. Uma transferência de renda financiada por doadores ganha um sistema, o programa de alimentação escolar ganha outro, e uma ONG funciona com planilhas. Cada um é razoável por si só.
+
+O cadastro social costuma vir em seguida, na forma de uma pesquisa nacional. Ela é cara, então é repetida a cada alguns anos, e as famílias se mudam, crescem e mudam nesse intervalo. Os programas que dependem dela acabam inscrevendo pessoas com base em circunstâncias antigas.
+
+O registro de beneficiários geralmente é construído por último, para costurar os sistemas dos programas. É aí que ele encontra Joyce. Cada programa escreveu o nome, a data de nascimento e o telefone dela de um jeito, e por isso um simples cruzamento deixa de ver as sobreposições que deveria encontrar. O registro só é tão bom quanto o seu pareamento.
+
+## Como o Scolah Compass desempenha cada papel
+
+O [Scolah Compass](https://compass.scolah.com) é um software de gestão de casos e de registro para programas de proteção social. Nós o construímos para que um único sistema possa desempenhar os três papéis, mantendo o trabalho de cada um separado.
+
+### Como cadastro social
+
+- **Cadastramento em qualquer canal.** Formulários de inscrição configuráveis na web, no aplicativo móvel (que funciona offline e sincroniza depois) e por USSD e WhatsApp para pessoas sem smartphone.
+- **Famílias, não apenas indivíduos.** As pessoas são agrupadas em famílias sob um responsável, com campos no nível da família.
+- **Avaliação de necessidades.** As fórmulas de teste de meios indireto são configuradas por programa. As pontuações ficam guardadas no registro, e as famílias podem ser reavaliadas quando as circunstâncias mudam, sem esperar a próxima rodada de pesquisa.
+- **Áreas.** Os registros ficam em uma árvore de regiões, distritos e comunidades, e a equipe pode ser limitada às áreas em que trabalha.
+- **Registros existentes como fonte.** Quando já existe um registro nacional, o Compass pode consultá-lo e importar pessoas e famílias dele usando o padrão de busca da [Digital Convergence Initiative](https://spdci.org/), em vez de registrá-las novamente.
+
+<Figure
+	src={household}
+	alt="Página de família no Compass: família HH-8F3CEE0A, chefiada por Hawa Mahama, com seis membros, a relação deles com o responsável e as datas de nascimento"
+	caption="Uma família no Compass: o responsável, os membros, as crianças e a área. Dados de teste gerados."
+/>
+
+### Como MIS de programa
+
+- **Programas e inscrição.** Os candidatos passam da análise para a inscrição, com etapas de aprovação em que uma pessoa faz uma alteração e outra a aprova.
+- **Pagamentos.** Desembolsos individuais e em lote, ciclos de pagamento, distribuições em espécie e integrações com dinheiro móvel e bancos. Os pagamentos em lote usam filtros tipados, e um filtro sobre um campo que não existe é recusado em vez de ignorado. Ignorá-lo significaria pagar a todos.
+- **Prova de vida** antes de os pagamentos continuarem.
+- **Gestão de casos.** Casos, visitas de campo com GPS, avaliações, intervenções e anotações.
+- **Desligamentos.** Regras de graduação e desligamento de famílias.
+- **Uma linha do tempo para cada pessoa.** Uma jornada apenas de acréscimo registra cada cadastro, pontuação, inscrição, pagamento e visita, com quem fez e quando.
+
+<Figure
+	src={journey}
+	alt="Jornada da beneficiária Hawa Mahama no Compass: registrada, inscrita no Household Cash Transfer, entrou em uma família, família mudou de local, desembolso de 300 GHS criado"
+	caption="A jornada de uma pessoa, do cadastro à inscrição e ao pagamento, com quem realizou cada etapa. Dados de teste gerados."
+/>
+
+### Como registro integrado de beneficiários
+
+- **Uma pessoa, vários programas.** Um beneficiário pode estar inscrito em vários programas ao mesmo tempo, cada um com seu próprio status, de modo que as sobreposições aparecem no registro em vez de serem descobertas em uma auditoria.
+- **Dados de outros sistemas.** Os programas continuam operando seus próprios sistemas, e o [Compass Exchange](https://docs.scolah.com/pt/exchange/) traz os dados deles por meio de conectores para bancos de dados como SQL Server, arquivos depositados via FTP e CSV.
+- **Pareamento que resiste a dados bagunçados.** É para isso que o [Kinlink](https://github.com/teamscolah/kinlink) foi construído: ele pontua cada par candidato, explica as evidências e envia os pares incertos a uma pessoa para confirmar ou rejeitar. O Kinlink é de código aberto e funciona de forma independente, então é útil mesmo onde o Compass não é usado.
+- **Relatórios entre programas.** Indicadores e relatórios podem contar beneficiários, pagamentos e visitas em todos os programas que uma agência opera, por área e ao longo do tempo.
+- **Compartilhamento.** Outros sistemas podem ler dados do Compass por meio da API pública, usando chaves limitadas aos dados de que precisam.
+
+<Figure
+	src={programmes}
+	alt="Lista de programas no Compass: Household Cash Transfer, Flood Relief Response 2025, Women's Seed Capital, Child Protection Response e Cash Plus Livelihoods, com status e datas"
+	caption="Todos os programas que uma agência opera, em um só lugar. Dados de teste gerados."
+/>
+
+## O que muda com um único sistema
+
+Desempenhar os três papéis em um só lugar elimina as passagens de bastão em que a maioria dos erros surge.
+
+- Uma pessoa cadastrada se torna beneficiária sem que ninguém precise digitá-la de novo, então não existe uma segunda grafia do nome para parear depois.
+- A pontuação do teste de meios indireto, a inscrição e os pagamentos ficam em uma única linha do tempo. Quem revisa consegue ver por que alguém foi inscrito ao lado do que essa pessoa recebeu.
+- As verificações de sobreposição acontecem quando a pessoa é inscrita, e não meses depois, quando o registro de beneficiários faz sua reconciliação.
+
+Os papéis continuam distintos, porém. Um agente de cadastro, um responsável por pagamentos e um planejador veem telas diferentes, com permissões e relatórios diferentes. Um só sistema não significa uma só função.
+
+## Quando o Compass não deve ser os três
+
+Muitos países já têm um cadastro social nacional ou um MIS de programa que funciona bem. Trocar um sistema que funciona só para deixar um diagrama arrumado raramente compensa a perturbação.
+
+Nesse caso, o Compass assume os papéis que faltam. Ele pode ser o MIS de um novo programa, inscrevendo pessoas encontradas por meio do cadastro nacional. Pode ficar ao lado dos MIS existentes como registro de beneficiários, trazendo os dados deles pelo Exchange e pareando-os com o Kinlink. Ou pode funcionar em paralelo ao cadastro nacional e devolver o que aprende, por meio da API.
+
+## Fale com a gente
+
+Se você está definindo o escopo de um registro ou de um MIS, ou redigindo a licitação para um deles, [teremos prazer em conversar](mailto:compass@scolah.com), mesmo que a resposta seja um sistema diferente do nosso. [Como o Kinlink pareia registros](/pt/blog/kinlink/) é explicado em detalhes, e a [documentação do Compass](https://docs.scolah.com/pt/compass/) cobre cada recurso acima.
