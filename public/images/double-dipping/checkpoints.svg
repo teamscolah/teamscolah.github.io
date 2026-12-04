@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-label="Four checkpoints along the delivery chain. One: at registration, look before creating a new record. Two: inside the programme, scan the whole list regularly. Three: across programmes, link registries on agreed rules. Four: at payment, check the payroll for shared accounts and repeated payments. A human reviews every match before anything changes.">
+<style>
+  .bg{fill:#ffffff}
+  .box{fill:#fff3ea;stroke:#f07316;stroke-width:1.5}
+  .num{fill:#f07316}.nt{font:700 18px Inter,system-ui,sans-serif;fill:#ffffff}
+  .t{font:600 20px Inter,system-ui,sans-serif;fill:#132847}.s{font:400 15px Inter,system-ui,sans-serif;fill:#53637a}
+  .ln{stroke:#c95a0a;stroke-width:2.2;fill:none}.mk{fill:#c95a0a}
+  .rv{fill:#eef2f8;stroke:#132847;stroke-width:1.5}.rt{font:600 18px Inter,system-ui,sans-serif;fill:#132847}
+  .dl{stroke:#53637a;stroke-width:1.5;stroke-dasharray:5 5;fill:none}
+  @media (prefers-color-scheme: dark){.bg{fill:#0c1626}.box{fill:#2a1d14;stroke:#ff8a3d}.num{fill:#ff8a3d}.nt{fill:#0c1626}
+    .t{fill:#e8edf5}.s{fill:#a3b1c6}.ln{stroke:#ff8a3d}.mk{fill:#ff8a3d}
+    .rv{fill:#15233a;stroke:#a3b1c6}.rt{fill:#e8edf5}.dl{stroke:#a3b1c6}}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="mk"/></marker></defs>
+<rect class="bg" width="1200" height="470"/>
+
+<rect class="box" x="30" y="50" width="255" height="190" rx="12"/>
+<circle class="num" cx="66" cy="86" r="18"/><text class="nt" x="66" y="92" text-anchor="middle">1</text>
+<text class="t" x="96" y="93">At registration</text>
+<text class="s" x="50" y="140">Look for the person</text><text class="s" x="50" y="162">before creating a new</text><text class="s" x="50" y="184">record. Cheapest place</text><text class="s" x="50" y="206">to stop a duplicate.</text>
+
+<rect class="box" x="325" y="50" width="255" height="190" rx="12"/>
+<circle class="num" cx="361" cy="86" r="18"/><text class="nt" x="361" y="92" text-anchor="middle">2</text>
+<text class="t" x="391" y="93">Inside the list</text>
+<text class="s" x="345" y="140">Scan the whole register</text><text class="s" x="345" y="162">regularly. Catches what</text><text class="s" x="345" y="184">bulk imports and offline</text><text class="s" x="345" y="206">devices let through.</text>
+
+<rect class="box" x="620" y="50" width="255" height="190" rx="12"/>
+<circle class="num" cx="656" cy="86" r="18"/><text class="nt" x="656" y="92" text-anchor="middle">3</text>
+<text class="t" x="686" y="93">Across programmes</text>
+<text class="s" x="640" y="140">Link registries on rules</text><text class="s" x="640" y="162">agreed in advance: who</text><text class="s" x="640" y="184">may be in both, and who</text><text class="s" x="640" y="206">may not.</text>
+
+<rect class="box" x="915" y="50" width="255" height="190" rx="12"/>
+<circle class="num" cx="951" cy="86" r="18"/><text class="nt" x="951" y="92" text-anchor="middle">4</text>
+<text class="t" x="981" y="93">At payment</text>
+<text class="s" x="935" y="140">Check the payroll for</text><text class="s" x="935" y="162">shared wallets, shared</text><text class="s" x="935" y="184">accounts and the same</text><text class="s" x="935" y="206">person paid twice.</text>
+
+<path class="ln" d="M287,145 L321,145" marker-end="url(#a)"/>
+<path class="ln" d="M582,145 L616,145" marker-end="url(#a)"/>
+<path class="ln" d="M877,145 L911,145" marker-end="url(#a)"/>
+
+<path class="dl" d="M157,242 V320"/><path class="dl" d="M452,242 V320"/><path class="dl" d="M747,242 V320"/><path class="dl" d="M1042,242 V320"/>
+<rect class="rv" x="30" y="320" width="1140" height="100" rx="12"/>
+<text class="rt" x="600" y="362" text-anchor="middle">A person reviews every match before anything changes</text>
+<text class="s" x="600" y="392" text-anchor="middle">Same person, not the same, or allowed to be in both: decided, recorded, and open to appeal.</text>
+</svg>

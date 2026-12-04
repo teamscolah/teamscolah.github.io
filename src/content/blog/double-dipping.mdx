@@ -1,0 +1,150 @@
+---
+title: 'Double dipping in social protection: why duplicates happen, and how to catch them'
+description: 'The same household paid twice by one programme, or by three programmes meant for different people. Most of it is not fraud, and all of it can be caught. Here are four checkpoints along the delivery chain, and why a person, not an algorithm, should make the final call.'
+pubDate: '2026-12-04'
+heroImage: '../../assets/blog/double-dipping/women-waiting-bench.jpg'
+heroAlt: 'Women in bright printed dresses and headscarves sitting on a wooden bench, waiting with a crowd at an outdoor gathering'
+heroCredit: 'Photo by Random Institute on <a href="https://unsplash.com/photos/STAQR34QLeI">Unsplash</a>'
+tags: ['Social protection', 'Product']
+---
+
+import Figure from '../../components/Figure.astro';
+
+A district office runs its quarterly payment. Kwabena Asante is on the payroll twice: once as *Kwabena Asante*, registered by an enumerator in March, and once as *Asante Kwabena Jnr*, added from a paper list a community leader handed in after the registration team had left. Two records, two payments, one man. Down the road, his neighbour's household was never registered at all.
+
+That is double dipping, and every social protection programme has some. It's rarely dramatic. It builds up quietly from ordinary steps: a second registration drive, a spreadsheet import, a tablet that synced late, a name written in a different order. The cost is not only the money paid twice. Each duplicate is a place on a capped list that someone else should have had, and every duplicate an auditor finds makes the next budget harder to defend.
+
+This post covers what duplicates cost, where they come from, why most of them are not fraud, and four checkpoints along the delivery chain where a programme can catch them.
+
+## What it costs
+
+Audits keep finding the same thing, in rich and poor countries alike.
+
+- **Namibia.** The Auditor-General's audit of the Ministry of Gender Equality and Child Welfare for 2024/25 found that 2,778 beneficiaries received duplicate grant payments in one year, worth N$28.8 million. The same audit found more than N$43 million paid to beneficiaries who had already died, and could not establish how much had been recovered ([The Namibian](https://www.namibian.com.na/audit-finds-n28-8m-in-duplicate-child-grant-payments/)).
+- **Brazil.** After reviewing 17 million outdated or inconsistent registrations, the government cancelled about 3.7 million Bolsa Família benefits for irregularities and blocked 8.7 million until families updated their records. One common pattern: people registered as one-person households while belonging to a larger family that already received the benefit ([Correio Braziliense](https://www.correiobraziliense.com.br/politica/2024/01/6787129-governo-cancelou-37-milhoes-de-cadastros-do-bolsa-familia-em-um-ano.html)).
+- **Pakistan.** In December 2019 the federal cabinet removed 820,165 names from the Benazir Income Support Programme after checking the list against the national identity database, looking at car ownership, landholdings and spouses in government jobs ([Dawn](https://www.dawn.com/news/1524212/govt-strikes-over-800000-names-off-bisp-database)). The removal turned into a political fight of its own.
+- **United Kingdom.** Even a mature, well-funded benefits system loses money this way: the Department for Work and Pensions estimates it overpaid 3.3% of benefit spending, £9.5 billion, through fraud and error in 2024–25 ([GOV.UK](https://www.gov.uk/government/statistics/fraud-and-error-in-the-benefit-system-financial-year-2024-to-2025-estimates/fraud-and-error-in-the-benefit-system-financial-year-ending-fye-2025)).
+
+Not all of this is double dipping. Payments to the dead, ineligible claimants and official error sit in the same totals. But duplicates are among the most avoidable parts, because the evidence is already in the programme's own data.
+
+## Why it matters beyond the money
+
+The money is the easy part to count. The harder costs fall on people.
+
+- **Someone else goes without.** Programmes run on fixed budgets and capped lists. Every household paid twice is a place that another eligible household didn't get, usually one that was harder to reach in the first place.
+- **Public support erodes.** A single headline about "ghost beneficiaries" can do more damage to a cash transfer than years of good results do good. When trust drops, budgets get cut, and the poorest households pay for it.
+- **Funding is put at risk.** Finance ministries and development partners read audit reports. Repeated findings of duplicate payments can delay the next disbursement or attach new conditions to it.
+- **Crude clean-ups hurt honest families.** When duplicates pile up unchecked, the response is often a mass purge by blunt rules. Eligible people are removed along with the ineligible, and getting back on the list can take months they can't afford.
+- **Leaks attract more leaks.** A programme known to pay without checking invites organised fraud, such as invented beneficiaries and agents registering the same people in several places.
+
+Catching duplicates early and fairly is not an accounting exercise. It's how a programme keeps its promise to the people it was built for.
+
+## Two problems that look the same
+
+"Double dipping" covers two different situations, and they need different answers.
+
+- **Duplicates inside one programme.** The same person or household is on the list more than once. This is almost always wrong, and the fix is to merge the records and pay once.
+- **Overlap across programmes.** The same person is in a cash transfer, a school-feeding scheme and an NGO nutrition project. This may be wrong, or it may be exactly the design: a child on school feeding *should* also be in a household that receives cash. Whether overlap is a problem depends on rules about which programmes may be combined, and those rules are a policy decision, not a technical one.
+
+Mixing the two up causes real harm. Treat every overlap as fraud and you cut families off benefits they're entitled to. Treat every duplicate as harmless overlap and the same person is paid twice for the same thing.
+
+## Where duplicates come from
+
+In our experience, very few duplicates start with someone trying to cheat. Most come from how the data is collected.
+
+- **Names don't have one spelling.** *Kweku* and *Kwaku*, *Mohammed* and *Muhammad*, family name first or last, a day name included or left out. A computer comparing text sees different people.
+- **Birth dates are often unknown.** Enumerators type 1 January, or an estimated age, so two records for one person can disagree on the year, and many different people share the same placeholder date.
+- **Registration happens more than once.** A second wave, a top-up drive, an appeal process, a list from a community leader. Each one is a chance to register someone who is already there.
+- **Data moves through spreadsheets.** Excel drops the leading zero from phone numbers or turns them into `2.33267E+11`, and every programme formats dates its own way.
+- **Devices work offline.** Two enumerators in the same village, both without signal, can register the same household on the same day without either of them knowing.
+- **Programmes don't share data.** Each ministry or NGO keeps its own list, often without a legal basis to compare it with anyone else's.
+
+Deliberate fraud does happen, from invented "ghost" beneficiaries to people registering in two districts. But a system designed only to catch cheats will miss most of the duplicates, and treat honest people as suspects.
+
+## Four checkpoints
+
+No single check catches everything. Each one sits at a different point in the delivery chain and catches what the earlier ones missed.
+
+<Figure
+	src="/images/double-dipping/checkpoints.svg"
+	alt="Diagram of four checkpoints: at registration, inside the list, across programmes and at payment, with a person reviewing every match before anything changes"
+	caption="Four places to catch a duplicate. The earlier it is caught, the less it costs to fix."
+	wide
+/>
+
+### 1. At registration: look before you create
+
+The cheapest duplicate is the one never created. Before a new record is saved, the system should search the existing register for likely matches and show them to the person registering: *this might be someone already enrolled*. The registrar can then open the existing record, or confirm that this is a different person and carry on, with that decision recorded.
+
+Two things make this work in practice:
+- **The search must tolerate messy data.** An exact name search finds almost nothing. Matching has to cope with word order, spelling variants, sound-alike names, placeholder dates and phone formats.
+- **It must not block registration.** A false alarm that stops an enumerator in the field is worse than a duplicate caught a week later. Show the possible match, let a trained person decide, and record the choice.
+
+### 2. Inside the list: scan regularly
+
+Registration checks can't catch everything. Bulk imports, offline devices and old data all bypass them. So the whole register should be compared with itself on a schedule, and before every payroll is generated, and the possible duplicates should go into a review queue.
+
+At national scale this is a real engineering problem: comparing every record with every other one doesn't finish. Record-linkage tools solve it by *blocking*, which means only comparing records that already share something, such as a sound-alike name and a birth year, and by learning from the data itself how much each kind of agreement means. A shared phone number, for instance, is weak evidence in places where one phone serves a whole household.
+
+### 3. Across programmes: agree the rules first
+
+Comparing one programme with another raises questions that software can't answer on its own:
+
+- **Which combinations are allowed?** Write a simple table of which programmes may be combined, which may not, and which are allowed up to a household cap. Without it, every match turns into an argument.
+- **What legal basis lets you compare data?** Data-protection law in most countries requires a purpose and a mandate. Sharing whole beneficiary lists between agencies is often neither allowed nor necessary.
+- **Who acts on a match?** The programme that registered the person last, the one paying less, or a joint committee?
+
+A shared social registry, where programmes enrol people from one common list, removes much of the problem at the source. Where that doesn't exist yet, agencies can link their lists periodically, and techniques such as encrypted (Bloom-filter) encodings let them find matches without either side handing over raw personal data.
+
+### 4. At payment: check the payroll itself
+
+The payroll is the last place to catch a duplicate before money leaves. Cheap, mechanical checks catch a surprising amount:
+
+- the same mobile money wallet or bank account receiving more than one payment in a cycle;
+- the same national ID number on two payroll lines;
+- one phone number registered as the payment number for many unrelated households;
+- a beneficiary paid in two districts in the same cycle.
+
+None of these is proof on its own. A caregiver can legitimately collect for several children, and a community agent may receive payments for people with no phone. They are flags for review, not reasons to stop a payment.
+
+## A person makes the final call
+
+Every checkpoint above produces *possible* matches, not verdicts. Even a good matching engine is wrong some of the time, and the cases it gets wrong are predictable: relatives. A father and son with the same name, twins, sisters sharing a phone and a village. Automatically merging or cutting those records takes support away from real people.
+
+So the rule we work by is simple:
+
+- **Strong matches can be grouped automatically, but never removed automatically.**
+- **Uncertain matches go to a trained reviewer**, who sees both records side by side and why the system thinks they're the same.
+- **Every decision is recorded**: same person, not the same, or allowed to be in both. A pair marked *not the same* should never be flagged again.
+- **People can appeal.** If a record is merged or a payment stopped, the beneficiary must be told why and have a way to complain, through the programme's grievance mechanism.
+
+Good matching also helps with *exclusion*, not just duplication. A person turned away as "already registered" when they aren't is an error too, and a review step is where it gets caught.
+
+## How Scolah Compass handles it
+
+[Scolah Compass](https://compass.scolah.com) is our registry and case management system for social protection programmes. Much of the double-dipping problem comes from each programme keeping its own list, so the first thing Compass does is remove the need for separate lists.
+
+- **One register, many programmes.** People and households are registered once and enrolled in as many programmes as apply. Overlap stops being something you discover by comparing spreadsheets: it is visible on each person's record, along with every programme they joined and every payment they received.
+- **Start from the registry you already have.** Where a national registry exists, Compass searches it and imports people and households from it using the [Digital Convergence Initiative](https://spdci.org/) standard, instead of registering them again.
+- **Bring other programmes' data in.** [Compass Exchange](https://docs.scolah.com/en/exchange/) pulls records from systems that keep running on their own, through connectors for databases, file drops and CSV, so they can be checked against the register.
+- **Duplicate rules each agency sets.** Every agency chooses which fields to compare, and whether each one must match exactly, closely or by sound, to suit how its own data was collected.
+- **Scans and a review queue.** A scan fills a queue of possible duplicates, each with the fields that matched. Caseworkers merge the record or dismiss the match. Nothing is merged without a person deciding.
+
+For lists that live outside any system, we also publish [Kinlink](https://github.com/teamscolah/kinlink), an open-source matching engine that anyone can run on a CSV export or a database.
+
+## A checklist for programmes and tenders
+
+If you run a programme, or are writing a tender for a registry or MIS, these are worth asking for:
+
+1. **A possible-match check at registration** that tolerates spelling, word order and placeholder dates, and doesn't block field work.
+2. **Scheduled duplicate scans** of the whole register, and one before every payroll.
+3. **A review queue** where trained staff see both records side by side and why they were matched.
+4. **A written combination rule** saying which programmes may overlap, agreed before the first cross-programme match is run.
+5. **Payroll checks** for shared accounts, wallets, ID numbers and phone numbers.
+6. **No automatic removals.** Every merge or exclusion is a recorded human decision that the beneficiary can appeal.
+7. **A tested data-sharing basis** between agencies, or a way to link records without sharing them.
+8. **Reports on what was found**, so the programme can show auditors and funders the problem is managed, not hidden.
+
+## Getting in touch
+
+If duplicates are showing up in your registry, your payroll or across your programmes, [we'd be glad to talk it through](mailto:compass@scolah.com) and show you how Scolah Compass would handle your data. The [Compass documentation](https://docs.scolah.com/en/compass/) covers each feature above.
