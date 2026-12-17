@@ -5,9 +5,9 @@ export const LANGS: Lang[] = ['en', 'fr', 'pt'];
 export const COLLECTIONS = { en: 'blog', fr: 'blogFr', pt: 'blogPt' } as const;
 
 export const UI = {
-	en: { htmlLang: 'en', dateLocale: 'en-us', minRead: 'min read', updated: 'Updated', allPosts: '← All posts', label: 'English', short: 'EN' },
-	fr: { htmlLang: 'fr', dateLocale: 'fr-fr', minRead: 'min de lecture', updated: 'Mis à jour le', allPosts: '← Tous les articles', label: 'Français', short: 'FR' },
-	pt: { htmlLang: 'pt-BR', dateLocale: 'pt-br', minRead: 'min de leitura', updated: 'Atualizado em', allPosts: '← Todos os artigos', label: 'Português', short: 'PT' },
+	en: { htmlLang: 'en', ogLocale: 'en_GB', dateLocale: 'en-us', minRead: 'min read', updated: 'Updated', allPosts: '← All posts', label: 'English', short: 'EN' },
+	fr: { htmlLang: 'fr', ogLocale: 'fr_FR', dateLocale: 'fr-fr', minRead: 'min de lecture', updated: 'Mis à jour le', allPosts: '← Tous les articles', label: 'Français', short: 'FR' },
+	pt: { htmlLang: 'pt-BR', ogLocale: 'pt_BR', dateLocale: 'pt-br', minRead: 'min de leitura', updated: 'Atualizado em', allPosts: '← Todos os artigos', label: 'Português', short: 'PT' },
 } as const;
 
 export const DISCLAIMER = {

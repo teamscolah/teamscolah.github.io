@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" role="img" aria-label="Diagram in three columns. On the left, six things Gavi 6.0 asks for. In the middle, the five parts of the Scolah Compass family, Compass, Exchange, Resources, Platform and Kinlink, with a dot for each part that works on each ask. On the right, what changes for the programme. Reach zero-dose children: Compass, Exchange, Kinlink. Every unvaccinated child in a district, found by name. Reach migrants and displaced: Compass. One record that follows the child, even with no signal. Integrate with primary care: Compass, Exchange, Kinlink. One family, every service, and no new lists to keep. Pay for delivery outcomes: Compass, Exchange, Resources. Coverage by area and month, sent to DHIS2; stock by batch. Programmes that last: Compass, Exchange, Resources, Platform. A system the country runs, changes and comes to own. Respond to outbreaks: Compass, Exchange. Unvaccinated households in the outbreak area seen first.">
+<style>
+  .bg{fill:#ffffff}
+  .card{fill:#f4f7fb;stroke:#d5dde8;stroke-width:1.5}
+  .out{fill:#ffffff;stroke:#17a04a;stroke-width:1.5}
+  .panel{fill:#f1faf4;stroke:#17a04a;stroke-width:2}
+  .link{stroke:#b4c0cf;stroke-width:1.5;stroke-dasharray:5 5}
+  .arr{fill:#17a04a}
+  .t{font:600 18px Inter,system-ui,sans-serif;fill:#132847}.o{font:500 16px Inter,system-ui,sans-serif;fill:#132847}
+  .k{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.08em;fill:#53637a}
+  .g{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;fill:#127a39}
+  .pk{font:700 13px ui-monospace,Menlo,monospace;letter-spacing:.1em;fill:#127a39}
+  .cn{font:700 15px Inter,system-ui,sans-serif}
+  .off{fill:#c9d3df}
+  .cp{fill:#17a04a}.ex{fill:#2463e3}.rs{fill:#f07316}.pf{fill:#7c3aed}.kl{fill:#6b7185}
+  @media (prefers-color-scheme: dark){.bg{fill:#0c1626}.card{fill:#132138;stroke:#2a3b57}.out{fill:#0c1626;stroke:#4fcf7f}
+    .panel{fill:#10261b;stroke:#4fcf7f}.link{stroke:#3a4c68}.arr{fill:#4fcf7f}
+    .t,.o{fill:#e8edf5}.k{fill:#a3b1c6}.g,.pk{fill:#4fcf7f}.off{fill:#33445f}
+    .cp{fill:#4fcf7f}.ex{fill:#6f9bff}.rs{fill:#ff8a3d}.pf{fill:#a78bfa}.kl{fill:#a9b0c4}}
+</style>
+<rect class="bg" width="1200" height="710"/>
+<rect class="panel" x="380" y="60" width="460" height="630" rx="14"/>
+<text class="k" x="30" y="134">GAVI 6.0 ASKS FOR</text>
+<text class="pk" x="610" y="94" text-anchor="middle">THE SCOLAH COMPASS FAMILY</text>
+<text class="k" x="860" y="134">WHAT CHANGES</text>
+<text class="cn cp" x="426" y="134" text-anchor="middle">Compass</text>
+<text class="cn ex" x="518" y="134" text-anchor="middle">Exchange</text>
+<text class="cn rs" x="610" y="134" text-anchor="middle">Resources</text>
+<text class="cn pf" x="702" y="134" text-anchor="middle">Platform</text>
+<text class="cn kl" x="794" y="134" text-anchor="middle">Kinlink</text>
+<g>
+<path class="link" d="M360 204H860"/>
+<rect class="card" x="30" y="170" width="330" height="68" rx="10"/>
+<text class="g" x="52" y="196">GOAL 2</text><text class="t" x="52" y="222">Reach zero-dose children</text>
+<path class="arr" d="M372 204l-9-6v12z"/><path class="arr" d="M852 204l-9-6v12z"/>
+<circle class="cp" cx="426" cy="204" r="12"/>
+<circle class="ex" cx="518" cy="204" r="12"/>
+<circle class="off" cx="610" cy="204" r="4"/>
+<circle class="off" cx="702" cy="204" r="4"/>
+<circle class="kl" cx="794" cy="204" r="12"/>
+<rect class="out" x="860" y="170" width="310" height="68" rx="10"/>
+<text class="o" x="880" y="199">Every unvaccinated child in a</text><text class="o" x="880" y="221">district, found by name</text>
+</g>
+<g>
+<path class="link" d="M360 288H860"/>
+<rect class="card" x="30" y="254" width="330" height="68" rx="10"/>
+<text class="g" x="52" y="280">GOAL 2</text><text class="t" x="52" y="306">Reach migrants and displaced</text>
+<path class="arr" d="M372 288l-9-6v12z"/><path class="arr" d="M852 288l-9-6v12z"/>
+<circle class="cp" cx="426" cy="288" r="12"/>
+<circle class="off" cx="518" cy="288" r="4"/>
+<circle class="off" cx="610" cy="288" r="4"/>
+<circle class="off" cx="702" cy="288" r="4"/>
+<circle class="off" cx="794" cy="288" r="4"/>
+<rect class="out" x="860" y="254" width="310" height="68" rx="10"/>
+<text class="o" x="880" y="283">One record that follows the</text><text class="o" x="880" y="305">child, even with no signal</text>
+</g>
+<g>
+<path class="link" d="M360 372H860"/>
+<rect class="card" x="30" y="338" width="330" height="68" rx="10"/>
+<text class="g" x="52" y="364">GOAL 2</text><text class="t" x="52" y="390">Integrate with primary care</text>
+<path class="arr" d="M372 372l-9-6v12z"/><path class="arr" d="M852 372l-9-6v12z"/>
+<circle class="cp" cx="426" cy="372" r="12"/>
+<circle class="ex" cx="518" cy="372" r="12"/>
+<circle class="off" cx="610" cy="372" r="4"/>
+<circle class="off" cx="702" cy="372" r="4"/>
+<circle class="kl" cx="794" cy="372" r="12"/>
+<rect class="out" x="860" y="338" width="310" height="68" rx="10"/>
+<text class="o" x="880" y="367">One family, every service,</text><text class="o" x="880" y="389">and no new lists to keep</text>
+</g>
+<g>
+<path class="link" d="M360 456H860"/>
+<rect class="card" x="30" y="422" width="330" height="68" rx="10"/>
+<text class="g" x="52" y="448">FUNDING</text><text class="t" x="52" y="474">Pay for delivery outcomes</text>
+<path class="arr" d="M372 456l-9-6v12z"/><path class="arr" d="M852 456l-9-6v12z"/>
+<circle class="cp" cx="426" cy="456" r="12"/>
+<circle class="ex" cx="518" cy="456" r="12"/>
+<circle class="rs" cx="610" cy="456" r="12"/>
+<circle class="off" cx="702" cy="456" r="4"/>
+<circle class="off" cx="794" cy="456" r="4"/>
+<rect class="out" x="860" y="422" width="310" height="68" rx="10"/>
+<text class="o" x="880" y="451">Coverage by area and month,</text><text class="o" x="880" y="473">sent to DHIS2; stock by batch</text>
+</g>
+<g>
+<path class="link" d="M360 540H860"/>
+<rect class="card" x="30" y="506" width="330" height="68" rx="10"/>
+<text class="g" x="52" y="532">GOAL 3</text><text class="t" x="52" y="558">Programmes that last</text>
+<path class="arr" d="M372 540l-9-6v12z"/><path class="arr" d="M852 540l-9-6v12z"/>
+<circle class="cp" cx="426" cy="540" r="12"/>
+<circle class="ex" cx="518" cy="540" r="12"/>
+<circle class="rs" cx="610" cy="540" r="12"/>
+<circle class="pf" cx="702" cy="540" r="12"/>
+<circle class="off" cx="794" cy="540" r="4"/>
+<rect class="out" x="860" y="506" width="310" height="68" rx="10"/>
+<text class="o" x="880" y="535">A system the country runs,</text><text class="o" x="880" y="557">changes and comes to own</text>
+</g>
+<g>
+<path class="link" d="M360 624H860"/>
+<rect class="card" x="30" y="590" width="330" height="68" rx="10"/>
+<text class="g" x="52" y="616">GOAL 1</text><text class="t" x="52" y="642">Respond to outbreaks</text>
+<path class="arr" d="M372 624l-9-6v12z"/><path class="arr" d="M852 624l-9-6v12z"/>
+<circle class="cp" cx="426" cy="624" r="12"/>
+<circle class="ex" cx="518" cy="624" r="12"/>
+<circle class="off" cx="610" cy="624" r="4"/>
+<circle class="off" cx="702" cy="624" r="4"/>
+<circle class="off" cx="794" cy="624" r="4"/>
+<rect class="out" x="860" y="590" width="310" height="68" rx="10"/>
+<text class="o" x="880" y="619">Unvaccinated households in</text><text class="o" x="880" y="641">the outbreak area seen first</text>
+</g>
+</svg>

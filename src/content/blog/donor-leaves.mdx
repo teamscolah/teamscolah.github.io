@@ -1,0 +1,101 @@
+---
+title: 'When the funding stops, the data shouldn’t: keeping a programme’s system alive'
+description: 'In 2025, health and social programmes across the world lost their funding overnight, and many lost their data systems with it. A system that switches off when a contract ends was never really the programme’s own. Here is what breaks, five questions to ask before the money changes, and how the Scolah Compass family keeps a programme running on systems it owns.'
+pubDate: '2026-12-09'
+heroImage: '../../assets/blog/donor-leaves/woman-on-phone.jpg'
+heroAlt: 'A woman carrying a basin on her head listens on her phone, looking worried'
+heroCredit: 'Photo by Danique Godwin on <a href="https://unsplash.com/photos/cGUTNCtBeEs">Unsplash</a>'
+tags: ['Product', 'Social protection']
+seoDescription: 'When donor funding stops, many programmes lose their data systems too. Five questions to ask, and how to keep a programme running on systems it owns.'
+keywords: ['USAID cuts', 'donor funding cuts', 'health information systems', 'data sovereignty', 'vendor lock-in', 'self-hosted', 'DHIS2', 'social protection MIS', 'technology transfer', 'Scolah Compass']
+---
+
+import Figure from '../../components/Figure.astro';
+
+A system rarely dies with an announcement. It goes quiet. A login page that used to open now times out. A monthly report from forty clinics is filled in, checked and sent, and goes nowhere. A list of children due for vaccines this week exists, somewhere, on a server in another country, and nobody who needs it can open it.
+
+The clinics are still open, and nurses still vaccinate children and write each dose in a paper register. The work goes on. What stops is the programme’s memory of it: which child is due, which clinic is running out of vaccine, whether this month is better or worse than the last. A programme can lose a donor and survive. Losing its memory is much harder to come back from.
+
+## The year the systems went dark
+
+In 2025, this stopped being a thought experiment. More than 90% of USAID contracts were terminated, including US$12.7 billion tied to health programmes and data systems ([Open Data Watch](https://opendatawatch.com/publications/rebuilding-global-health-data-scale-risks-and-paths-to-recovery/)). The Demographic and Health Surveys programme, for decades the main source of nationally representative health data in many low- and middle-income countries, was terminated at the start of 2025, and its staff could no longer approve requests for its data ([*When health data go dark*](https://pmc.ncbi.nlm.nih.gov/articles/PMC12023666/)).
+
+The cuts went deeper than surveys. They reached support for health management information systems, logistics systems and civil registration. Kenya and Zambia temporarily lost access to critical health data systems, and in Afghanistan the end of support weakened the country’s ability to track disease and forecast medicine needs ([Development Gateway](https://developmentgateway.org/blog/a-year-after-usaid-reclaiming-control-of-data-systems/)).
+
+None of this was caused by bad software. Much of it was well built and well run. It failed for a simpler reason: the system belonged, in every way that mattered, to the funding rather than to the country.
+
+## What actually breaks
+
+When the money behind a system stops, it rarely fails all at once. It comes apart at the joints that nobody wrote down.
+
+- **The server.** The system runs on a cloud account in the project’s name, on the project’s card. When the card stops, so does the server.
+- **The licences.** A database, a mapping service or a messaging gateway is paid for monthly. Each one is a small switch that someone else can turn off.
+- **The person.** One contractor knows how the system is deployed, where the backups go and why the monthly report needs a script run by hand. When their contract ends, that knowledge walks out with them.
+- **The data.** The ministry asks for its data and gets a spreadsheet with half the fields, or a quote for an “export service”. The records of millions of people sit in a format only the old supplier can read.
+
+Each of these can be fixed in an afternoon while the money is flowing. After it stops, each one can take months.
+
+## Five questions to ask before the money changes
+
+Every programme that depends on outside funding can ask these questions of its systems today, while there is still time to act on the answers.
+
+1. **Where does it run, and whose name is on the bill?** If the answer is “a cloud account the project set up”, the system is one unpaid invoice away from going dark.
+2. **Can we get all of our data out, today, in a format we can read?** Not a summary and not a report: every record, every field, every history.
+3. **Who can change it?** If only the supplier can fix a bug or add a field, every change is a new contract.
+4. **What does it depend on that we don’t control?** Licences, accounts, closed components, a single person.
+5. **If the funding stopped tomorrow, what would still work on Monday?** This is the only question that really matters, and the other four are how you answer it.
+
+<Figure
+	src="/images/donor-leaves/rent-or-own.svg"
+	alt="Table comparing a system you rent with a system you own on the Scolah Compass family. Where it runs: a supplier’s servers, often abroad, or your servers in country through Platform. Who can change it: only the supplier, or your engineers with ours and then alone through Technology Transfer. Getting the data out: a partial export or a quote, or full exports and a documented API. When the money stops: it switches off, or it keeps running. Who knows how it works: one contractor, or your own team after years of building"
+	caption="The same programme on a system it rents and on a system it owns."
+	wide
+/>
+
+## How the Scolah Compass family answers them
+
+We built the Scolah Compass family for programmes that run for decades, in countries that need to own the systems behind them. Each of the five questions has a concrete answer.
+
+### It runs where you choose
+
+[Scolah Compass Platform](https://docs.scolah.com/en/platform/) installs and runs the whole family on servers the institution controls, in country if the law or the ministry requires it. That includes [Scolah Compass](https://docs.scolah.com/en/compass/) for registries, case management and payments, [Scolah Compass Resources](https://docs.scolah.com/en/resources/) for budgets and stock, and [Scolah Compass Exchange](https://docs.scolah.com/en/exchange/) for moving data between systems. It also installs widely used open-source tools from the same [catalog](https://docs.scolah.com/en/platform/catalog/), among them [DHIS2](https://docs.scolah.com/en/platform/catalog/dhis2/), [ODK Central](https://docs.scolah.com/en/platform/catalog/odk-central/), [OpenMRS](https://docs.scolah.com/en/platform/catalog/openmrs/) and [KoboToolbox](https://docs.scolah.com/en/platform/catalog/kobotoolbox/).
+
+Because a server can fail as surely as a contract, Platform can also keep a standby copy of an installation on a second server and switch to it if the first site is lost. The [disaster recovery](https://docs.scolah.com/en/platform/installations/disaster-recovery/) guide covers how to turn it on, run a drill and fail over.
+
+### Your data comes out whole
+
+A programme’s data should leave as easily as it arrived. The main lists in Scolah Compass, such as beneficiaries, households and programmes, export to CSV and Excel, and every report downloads as PDF or Excel. For anything larger, the [Compass API](https://docs.scolah.com/en/compass/api/) lets another system read beneficiaries, enrolments, payments and indicators with an API key, and follow changes as they happen. Exchange moves records to and from DHIS2, FHIR servers, OpenMRS, civil registration and the other systems a country already runs, so data never needs to be retyped to change homes.
+
+### Your team can change it
+
+Through Enterprise Technology Transfer, the institution’s own engineers join ours for an agreed period. They plan, build, review and release the system with us, and can change it with us or without us. Their changes go through the same review, tests and security checks as ours. At the end of that period, the institution takes full ownership of the code for its programme. By then its team has been building the system for years, so there is no cliff edge at hand-over and no single contractor who holds the keys.
+
+### It depends on things you can run
+
+The pieces around the Scolah Compass family are open tools that a country can run and support on its own: DHIS2 for health data, ODK and KoboToolbox for surveys, OpenMRS for medical records, and [Kinlink](https://github.com/teamscolah/kinlink), our open-source record-matching engine. None of them stops working because a subscription lapses.
+
+### What still works on Monday
+
+A system a country owns still costs money. It needs a server, electricity, a connection and people who know it. The difference is that those are costs a ministry can see, plan and put in its own budget. When a donor leaves, the programme loses money, not its memory. The registry is still there on Monday, and so are the payment history, the open cases and the list of children due for a vaccine.
+
+## A checklist for any programme system
+
+Whether you are commissioning a new system or reviewing one you already have, these are worth asking for in writing:
+
+1. **Hosting the institution controls**, in country where required, with the institution’s name on every account.
+2. **Full data export** of every record and field, in open formats, at any time and at no extra charge.
+3. **A documented API**, so other systems can read and write data without going through the supplier.
+4. **Source code and the right to change it**, or a clear path to owning it.
+5. **A plan for skills**, so the institution’s own staff can run and change the system before any hand-over.
+6. **No component that stops when a subscription lapses**, or a written list of the ones that do.
+7. **A tested standby copy**, with a drill run at least once a year.
+
+## The work goes on
+
+Picture the same Monday on a system the ministry owns. The project that paid for its first years has ended, and with it a vehicle, two trainers and the budget for printed forms. Those are real losses, and they will be felt. But at eight o’clock the dashboard loads. Friday’s figures from the clinics are there. The list of children due this week is there, and so is every payment, every open case and every household on the registry. The district’s report goes up to the ministry, as it has every month for years.
+
+Funding comes and goes. Children keep being born, and families keep needing support. The systems that serve them should be built to outlast any one donor.
+
+## Getting in touch
+
+If your programme depends on a system you don’t fully control, or you are planning one that has to outlast its first funder, [we’d be glad to talk it through](mailto:compass@scolah.com). Our post on [breaking vendor lock-in](/blog/breaking-vendor-lock-in/) goes deeper into exports, standards and contracts, and the [Platform documentation](https://docs.scolah.com/en/platform/) shows how installations, upgrades and disaster recovery work.

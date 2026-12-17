@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 535" role="img" aria-label="Table comparing a system you rent with a system you own on the Scolah Compass family. Where it runs: rented, a supplier’s servers, often abroad; owned, your servers, in country. Who can change it: rented, only the supplier; owned, your engineers, with ours, then alone. Getting the data out: rented, a partial export, or a quote; owned, full exports and a documented api. When the money stops: rented, it switches off; owned, it keeps running. Who knows how it works: rented, one contractor; owned, your own team, after years of building.">
+<style>
+  .bg{fill:#ffffff}
+  .card{fill:#f4f7fb;stroke:#d5dde8;stroke-width:1.5}
+  .rent{fill:#f6f6f8;stroke:#c9ccd6;stroke-width:1.5}
+  .own{fill:#f1faf4;stroke:#17a04a;stroke-width:1.5}
+  .late{fill:#fff6ef;stroke:#f07316;stroke-width:1.5}
+  .line{stroke:#17a04a;stroke-width:4;fill:none}.axis{stroke:#8a99ad;stroke-width:2}
+  .tick{stroke:#8a99ad;stroke-width:1.5;stroke-dasharray:4 4}
+  .dot{fill:#17a04a}.warn{fill:#f07316}.dn{font:700 17px Inter,system-ui,sans-serif;fill:#ffffff}
+  .t{font:600 18px Inter,system-ui,sans-serif;fill:#132847}.s{font:400 15px Inter,system-ui,sans-serif;fill:#53637a}
+  .c{font:500 16px Inter,system-ui,sans-serif;fill:#132847}.cm{font:500 16px Inter,system-ui,sans-serif;fill:#6b7185}
+  .k{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.08em;fill:#53637a}
+  .g{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;fill:#127a39}
+  .o{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;fill:#c95a0a}
+  @media (prefers-color-scheme: dark){.bg{fill:#0c1626}.card{fill:#132138;stroke:#2a3b57}
+    .rent{fill:#161d2b;stroke:#3a4458}.own{fill:#10261b;stroke:#4fcf7f}.late{fill:#2a1d14;stroke:#ff8a3d}
+    .line{stroke:#4fcf7f}.axis,.tick{stroke:#5d6f8a}.dot{fill:#4fcf7f}.warn{fill:#ff8a3d}.dn{fill:#0c1626}
+    .t,.c{fill:#e8edf5}.s,.k{fill:#a3b1c6}.cm{fill:#8f97ad}.g{fill:#4fcf7f}.o{fill:#ff8a3d}}
+</style>
+<rect class="bg" width="1200" height="535"/>
+<text class="k" x="40" y="70">WHAT HAPPENS TO</text>
+<text class="k" x="330" y="70">A SYSTEM YOU RENT</text>
+<text class="g" x="760" y="70" style="font-size:13px">A SYSTEM YOU OWN</text>
+<text class="t" x="40" y="135">Where it runs</text>
+<rect class="rent" x="330" y="95" width="400" height="68" rx="10"/><text class="cm" x="352" y="135">A supplier’s servers, often abroad</text>
+<rect class="own" x="760" y="95" width="400" height="68" rx="10"/><text class="g" x="782" y="120">PLATFORM</text><text class="c" x="782" y="145">Your servers, in country</text>
+<text class="t" x="40" y="219">Who can change it</text>
+<rect class="rent" x="330" y="179" width="400" height="68" rx="10"/><text class="cm" x="352" y="219">Only the supplier</text>
+<rect class="own" x="760" y="179" width="400" height="68" rx="10"/><text class="g" x="782" y="204">TECHNOLOGY TRANSFER</text><text class="c" x="782" y="229">Your engineers, with ours, then alone</text>
+<text class="t" x="40" y="303">Getting the data out</text>
+<rect class="rent" x="330" y="263" width="400" height="68" rx="10"/><text class="cm" x="352" y="303">A partial export, or a quote</text>
+<rect class="own" x="760" y="263" width="400" height="68" rx="10"/><text class="g" x="782" y="288">COMPASS · EXCHANGE</text><text class="c" x="782" y="313">Full exports and a documented API</text>
+<text class="t" x="40" y="387">When the money stops</text>
+<rect class="rent" x="330" y="347" width="400" height="68" rx="10"/><text class="cm" x="352" y="387">It switches off</text>
+<rect class="own" x="760" y="347" width="400" height="68" rx="10"/><text class="g" x="782" y="372">PLATFORM</text><text class="c" x="782" y="397">It keeps running</text>
+<text class="t" x="40" y="471">Who knows how it works</text>
+<rect class="rent" x="330" y="431" width="400" height="68" rx="10"/><text class="cm" x="352" y="471">One contractor</text>
+<rect class="own" x="760" y="431" width="400" height="68" rx="10"/><text class="g" x="782" y="456">TECHNOLOGY TRANSFER</text><text class="c" x="782" y="481">Your own team, after years of building</text>
+</svg>

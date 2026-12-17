@@ -12,6 +12,8 @@ const blogSchema = ({ image }: SchemaContext) =>
 		heroAlt: z.string(),
 		heroCredit: z.string(),
 		tags: z.array(z.string()),
+		seoDescription: z.string().max(160).optional(),
+		keywords: z.array(z.string()).optional(),
 	});
 
 const blogFrom = (base: string) =>
