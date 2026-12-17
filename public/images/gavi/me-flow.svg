@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" role="img" aria-label="Diagram of monitoring and evaluation in Scolah Compass in four steps. Every record: doses given, visits, cases and payments, recorded where the work happens. Indicators: computed automatically by area and month against a baseline and a target. Reports: indicator snapshots and trends and full M&amp;E reports, as PDF or Excel, from saved templates. Where they go: DHIS2 through Scolah Compass Exchange, and the ministry and funders.">
+<style>
+  .bg{fill:#ffffff}
+  .card{fill:#f4f7fb;stroke:#d5dde8;stroke-width:1.5}
+  .arrow{stroke:#17a04a;stroke-width:3;fill:none}.head{fill:#17a04a}
+  .n{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;fill:#127a39}
+  .t{font:600 19px Inter,system-ui,sans-serif;fill:#132847}.s{font:400 14px Inter,system-ui,sans-serif;fill:#53637a}
+  .k{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;fill:#53637a}
+  @media (prefers-color-scheme: dark){.bg{fill:#0c1626}.card{fill:#132138;stroke:#2a3b57}
+    .arrow{stroke:#4fcf7f}.head{fill:#4fcf7f}.n{fill:#4fcf7f}
+    .t{fill:#e8edf5}.s{fill:#a3b1c6}.k{fill:#a3b1c6}}
+</style>
+<rect class="bg" width="1200" height="330"/>
+<text class="k" x="40" y="42">FROM THE FIELD TO THE FUNDER, WITHOUT RETYPING</text>
+
+<g>
+  <rect class="card" x="40" y="70" width="250" height="220" rx="10"/>
+  <text class="n" x="64" y="104">01</text>
+  <text class="t" x="64" y="134">Every record</text>
+  <text class="s" x="64" y="170">Doses given, visits,</text>
+  <text class="s" x="64" y="192">cases and payments,</text>
+  <text class="s" x="64" y="214">recorded where the</text>
+  <text class="s" x="64" y="236">work happens, even</text>
+  <text class="s" x="64" y="258">offline</text>
+</g>
+<path class="arrow" d="M296 180H326"/><path class="head" d="M336 180l-12-7v14z"/>
+<g>
+  <rect class="card" x="343" y="70" width="250" height="220" rx="10"/>
+  <text class="n" x="367" y="104">02</text>
+  <text class="t" x="367" y="134">Indicators</text>
+  <text class="s" x="367" y="170">Computed automatically</text>
+  <text class="s" x="367" y="192">by area and month,</text>
+  <text class="s" x="367" y="214">against a baseline</text>
+  <text class="s" x="367" y="236">and a target, with</text>
+  <text class="s" x="367" y="258">the trend over time</text>
+</g>
+<path class="arrow" d="M599 180H629"/><path class="head" d="M639 180l-12-7v14z"/>
+<g>
+  <rect class="card" x="646" y="70" width="250" height="220" rx="10"/>
+  <text class="n" x="670" y="104">03</text>
+  <text class="t" x="670" y="134">Reports</text>
+  <text class="s" x="670" y="170">Snapshots, trends and</text>
+  <text class="s" x="670" y="192">full M&amp;E reports, by</text>
+  <text class="s" x="670" y="214">programme and area,</text>
+  <text class="s" x="670" y="236">as PDF or Excel, from</text>
+  <text class="s" x="670" y="258">saved templates</text>
+</g>
+<path class="arrow" d="M902 180H932"/><path class="head" d="M942 180l-12-7v14z"/>
+<g>
+  <rect class="card" x="949" y="70" width="211" height="220" rx="10"/>
+  <text class="n" x="973" y="104">04</text>
+  <text class="t" x="973" y="134">Where they go</text>
+  <text class="s" x="973" y="170">DHIS2, through</text>
+  <text class="s" x="973" y="192">Scolah Compass</text>
+  <text class="s" x="973" y="214">Exchange, and the</text>
+  <text class="s" x="973" y="236">ministry and funders</text>
+</g>
+</svg>

@@ -1,0 +1,101 @@
+---
+title: 'Quando o financiamento acaba, os dados não deveriam acabar junto'
+description: 'Em 2025, programas de saúde e de proteção social no mundo todo perderam seu financiamento da noite para o dia, e muitos perderam junto seus sistemas de dados. Um sistema que se desliga quando um contrato termina nunca foi de fato do programa. Veja o que quebra, cinco perguntas para fazer antes que o dinheiro mude e como a família Scolah Compass mantém um programa funcionando em sistemas que são dele.'
+pubDate: '2026-12-09'
+heroImage: '../../assets/blog/donor-leaves/woman-on-phone.jpg'
+heroAlt: 'Uma mulher com uma bacia na cabeça escuta ao telefone, com ar preocupado'
+heroCredit: 'Foto de Danique Godwin no <a href="https://unsplash.com/photos/cGUTNCtBeEs">Unsplash</a>'
+tags: ['Produto', 'Proteção social']
+seoDescription: 'Quando um doador sai, muitos programas perdem também seus sistemas de dados. Cinco perguntas para fazer e como manter o programa em sistemas próprios.'
+keywords: ['cortes da USAID', 'cortes de financiamento', 'sistemas de informação em saúde', 'soberania de dados', 'dependência de fornecedor', 'hospedagem própria', 'DHIS2', 'sistema de gestão de proteção social', 'transferência de tecnologia', 'Scolah Compass']
+---
+
+import Figure from '../../components/Figure.astro';
+
+Um sistema raramente morre com um anúncio. Ele simplesmente se cala. Uma página de login que abria ontem agora fica carregando sem fim. O relatório mensal de quarenta unidades de saúde é preenchido, conferido e enviado, e não chega a lugar nenhum. A lista das crianças que devem tomar vacina nesta semana existe, em algum lugar, num servidor em outro país, e ninguém que precisa dela consegue abri-la.
+
+As unidades continuam abertas. As enfermeiras continuam vacinando e anotando cada dose num livro de registro em papel. O trabalho continua. O que para é a memória que o programa guarda dele: qual criança está com dose pendente, qual unidade vai ficar sem vacina, se este mês está melhor ou pior que o anterior. Um programa pode perder um doador e sobreviver. Perder a memória é muito mais difícil de superar.
+
+## O ano em que os sistemas apagaram
+
+Em 2025, isso deixou de ser hipótese. Mais de 90% dos contratos da USAID foram encerrados, incluindo US$ 12,7 bilhões ligados a programas de saúde e sistemas de dados ([Open Data Watch](https://opendatawatch.com/publications/rebuilding-global-health-data-scale-risks-and-paths-to-recovery/)). O programa de Pesquisas de Demografia e Saúde (DHS), por décadas a principal fonte de dados de saúde com representatividade nacional em muitos países de baixa e média renda, foi encerrado no início de 2025, e sua equipe não podia mais aprovar pedidos de acesso aos dados ([*When health data go dark*](https://pmc.ncbi.nlm.nih.gov/articles/PMC12023666/)).
+
+Os cortes foram além das pesquisas. Atingiram o apoio a sistemas de informação em saúde, sistemas de logística e registro civil. Quênia e Zâmbia perderam temporariamente o acesso a sistemas de dados de saúde essenciais, e no Afeganistão o fim do apoio enfraqueceu a capacidade do país de acompanhar doenças e prever a necessidade de medicamentos ([Development Gateway](https://developmentgateway.org/blog/a-year-after-usaid-reclaiming-control-of-data-systems/)).
+
+Nada disso foi causado por software ruim. Boa parte era bem feita e bem operada. Falhou por um motivo mais simples: o sistema pertencia, em tudo o que importava, ao financiamento e não ao país.
+
+## O que realmente quebra
+
+Quando o dinheiro por trás de um sistema para, ele raramente falha de uma vez. Ele se desmancha nas junções que ninguém documentou.
+
+- **O servidor.** O sistema roda numa conta de nuvem em nome do projeto, no cartão do projeto. Quando o cartão para, o servidor para junto.
+- **As licenças.** Um banco de dados, um serviço de mapas ou um gateway de SMS são pagos todo mês. Cada um é um pequeno interruptor que outra pessoa pode desligar.
+- **A pessoa.** Um único prestador sabe como o sistema é implantado, para onde vão os backups e por que o relatório mensal exige um script rodado à mão. Quando o contrato dele acaba, esse conhecimento vai embora junto.
+- **Os dados.** O ministério pede seus dados e recebe uma planilha com metade dos campos, ou um orçamento para um “serviço de exportação”. Os registros de milhões de pessoas ficam num formato que só o antigo fornecedor sabe ler.
+
+Cada um desses pontos se resolve numa tarde enquanto o dinheiro está entrando. Depois que ele para, cada um pode levar meses.
+
+## Cinco perguntas para fazer antes que o dinheiro mude
+
+Todo programa que depende de financiamento externo pode fazer estas perguntas aos seus sistemas hoje, enquanto ainda há tempo de agir sobre as respostas.
+
+1. **Onde ele roda, e em nome de quem está a conta?** Se a resposta for “numa conta de nuvem que o projeto criou”, o sistema está a uma fatura não paga de apagar.
+2. **Conseguimos tirar todos os nossos dados, hoje, num formato que conseguimos ler?** Não um resumo nem um relatório: cada registro, cada campo, cada histórico.
+3. **Quem pode alterá-lo?** Se só o fornecedor pode corrigir um erro ou adicionar um campo, cada mudança é um novo contrato.
+4. **Do que ele depende que não controlamos?** Licenças, contas, componentes fechados, uma única pessoa.
+5. **Se o financiamento acabasse amanhã, o que ainda funcionaria na segunda-feira?** Essa é a única pergunta que realmente importa, e as outras quatro são o caminho para respondê-la.
+
+<Figure
+	src="/images/donor-leaves/rent-or-own.svg"
+	alt="Tabela comparando um sistema alugado com um sistema próprio na família Scolah Compass. Onde roda: nos servidores de um fornecedor, muitas vezes no exterior, ou nos seus servidores no país com o Platform. Quem pode alterar: só o fornecedor, ou seus engenheiros com os nossos e depois sozinhos com a Transferência de Tecnologia. Tirar os dados: uma exportação parcial ou um orçamento, ou exportações completas e uma API documentada. Quando o dinheiro acaba: ele desliga, ou continua funcionando. Quem sabe como funciona: um prestador, ou sua própria equipe depois de anos construindo"
+	caption="O mesmo programa num sistema que ele aluga e num sistema que é dele."
+	wide
+/>
+
+## Como a família Scolah Compass responde
+
+Construímos a família Scolah Compass para programas que duram décadas, em países que precisam ser donos dos sistemas que os sustentam. Cada uma das cinco perguntas tem uma resposta concreta.
+
+### Ele roda onde você escolher
+
+O [Scolah Compass Platform](https://docs.scolah.com/pt/platform/) instala e opera toda a família em servidores que a instituição controla, dentro do país se a lei ou o ministério exigir. Isso inclui o [Scolah Compass](https://docs.scolah.com/pt/compass/) para cadastros, gestão de casos e pagamentos, o [Scolah Compass Resources](https://docs.scolah.com/pt/resources/) para orçamento e estoque, e o [Scolah Compass Exchange](https://docs.scolah.com/pt/exchange/) para levar dados de um sistema a outro. O mesmo [catálogo](https://docs.scolah.com/pt/platform/catalog/) também instala ferramentas de código aberto muito usadas, entre elas [DHIS2](https://docs.scolah.com/pt/platform/catalog/dhis2/), [ODK Central](https://docs.scolah.com/pt/platform/catalog/odk-central/), [OpenMRS](https://docs.scolah.com/pt/platform/catalog/openmrs/) e [KoboToolbox](https://docs.scolah.com/pt/platform/catalog/kobotoolbox/).
+
+Como um servidor pode falhar tanto quanto um contrato, o Platform também pode manter uma cópia reserva de uma instalação num segundo servidor e mudar para ela se o primeiro local for perdido. O guia de [recuperação de desastres](https://docs.scolah.com/pt/platform/installations/disaster-recovery/) explica como ativar, fazer um simulado e trocar de servidor.
+
+### Seus dados saem inteiros
+
+Os dados de um programa deveriam sair com a mesma facilidade com que entraram. As principais listas do Scolah Compass, como beneficiários, domicílios e programas, são exportadas em CSV e Excel, e todo relatório pode ser baixado em PDF ou Excel. Para volumes maiores, a [API do Compass](https://docs.scolah.com/pt/compass/api/) permite que outro sistema leia beneficiários, inscrições, pagamentos e indicadores com uma chave de API, e acompanhe as mudanças à medida que acontecem. O Exchange leva registros de e para DHIS2, servidores FHIR, OpenMRS, registro civil e os outros sistemas que o país já usa, então os dados nunca precisam ser redigitados para mudar de casa.
+
+### Sua equipe pode alterá-lo
+
+Com a Transferência de Tecnologia Enterprise, os engenheiros da instituição se juntam aos nossos por um período combinado. Eles planejam, constroem, revisam e publicam o sistema com a gente, e podem alterá-lo com ou sem nós. As mudanças deles passam pelas mesmas revisões, testes e verificações de segurança que as nossas. Ao fim desse período, a instituição passa a ser dona integral do código do seu programa. A essa altura a equipe dela já constrói o sistema há anos, então não há precipício na passagem nem um único prestador com as chaves.
+
+### Ele depende de coisas que você consegue operar
+
+As peças ao redor da família Scolah Compass são ferramentas abertas que um país pode operar e manter sozinho: DHIS2 para dados de saúde, ODK e KoboToolbox para pesquisas, OpenMRS para prontuários e o [Kinlink](https://github.com/teamscolah/kinlink), nosso motor de pareamento de registros de código aberto. Nenhuma delas para de funcionar porque uma assinatura venceu.
+
+### O que ainda funciona na segunda-feira
+
+Um sistema que é do país continua custando dinheiro. Precisa de servidor, energia, conexão e pessoas que o conheçam. A diferença é que esses custos um ministério consegue ver, planejar e colocar no próprio orçamento. Quando um doador sai, o programa perde dinheiro, não a memória. O cadastro continua lá na segunda-feira, assim como o histórico de pagamentos, os casos abertos e a lista das crianças com vacina pendente.
+
+## Uma lista de verificação para qualquer sistema de programa
+
+Seja contratando um sistema novo ou avaliando um que já existe, vale a pena pedir por escrito:
+
+1. **Hospedagem controlada pela instituição**, no país quando necessário, com o nome da instituição em todas as contas.
+2. **Exportação completa dos dados**, cada registro e cada campo, em formatos abertos, a qualquer momento e sem custo extra.
+3. **Uma API documentada**, para que outros sistemas leiam e gravem dados sem passar pelo fornecedor.
+4. **O código-fonte e o direito de alterá-lo**, ou um caminho claro para ser dono dele.
+5. **Um plano de capacitação**, para que a equipe da instituição saiba operar e alterar o sistema antes de qualquer passagem.
+6. **Nenhum componente que pare quando uma assinatura vencer**, ou a lista por escrito dos que param.
+7. **Uma cópia reserva testada**, com um simulado pelo menos uma vez por ano.
+
+## O trabalho continua
+
+Imagine a mesma segunda-feira num sistema que é do ministério. O projeto que pagou seus primeiros anos terminou, e com ele um veículo, dois instrutores e o orçamento dos formulários impressos. São perdas reais, e vão fazer falta. Mas às oito horas o painel abre. Os números de sexta-feira estão lá. A lista das crianças com vacina pendente nesta semana está lá, assim como cada pagamento, cada caso aberto e cada domicílio do cadastro. O relatório do distrito segue para o ministério, como em todos os meses há anos.
+
+Financiamentos vêm e vão. Crianças continuam nascendo, e famílias continuam precisando de apoio. Os sistemas que as atendem deveriam ser feitos para durar mais que qualquer doador.
+
+## Fale com a gente
+
+Se o seu programa depende de um sistema que você não controla por completo, ou se você está planejando um que precisa durar mais que seu primeiro financiador, [vamos conversar](mailto:compass@scolah.com). Nosso post sobre [como sair da dependência de fornecedor](/pt/blog/breaking-vendor-lock-in/) se aprofunda em exportações, padrões e contratos, e a [documentação do Platform](https://docs.scolah.com/pt/platform/) mostra como funcionam instalações, atualizações e recuperação de desastres.

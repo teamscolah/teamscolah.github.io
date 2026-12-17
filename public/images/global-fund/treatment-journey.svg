@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" role="img" aria-label="A TB patient&#x27;s six months of treatment in Scolah Compass, in six steps: diagnosed, with a record linked to the household; enrolled in treatment support and a cash programme; supported with a payment every month on a set cycle; followed with visits and reminders from the health worker; brought back when a missed visit becomes a case and a home visit; and cured, with the completed treatment reported to DHIS2.">
+<style>
+  .bg{fill:#ffffff}
+  .card{fill:#f4f7fb;stroke:#d5dde8;stroke-width:1.5}
+  .rent{fill:#f6f6f8;stroke:#c9ccd6;stroke-width:1.5}
+  .own{fill:#f1faf4;stroke:#17a04a;stroke-width:1.5}
+  .late{fill:#fff6ef;stroke:#f07316;stroke-width:1.5}
+  .line{stroke:#17a04a;stroke-width:4;fill:none}.axis{stroke:#8a99ad;stroke-width:2}
+  .tick{stroke:#8a99ad;stroke-width:1.5;stroke-dasharray:4 4}
+  .dot{fill:#17a04a}.warn{fill:#f07316}.dn{font:700 17px Inter,system-ui,sans-serif;fill:#ffffff}
+  .t{font:600 18px Inter,system-ui,sans-serif;fill:#132847}.s{font:400 15px Inter,system-ui,sans-serif;fill:#53637a}
+  .c{font:500 16px Inter,system-ui,sans-serif;fill:#132847}.cm{font:500 16px Inter,system-ui,sans-serif;fill:#6b7185}
+  .k{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.08em;fill:#53637a}
+  .g{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;fill:#127a39}
+  .o{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;fill:#c95a0a}
+  @media (prefers-color-scheme: dark){.bg{fill:#0c1626}.card{fill:#132138;stroke:#2a3b57}
+    .rent{fill:#161d2b;stroke:#3a4458}.own{fill:#10261b;stroke:#4fcf7f}.late{fill:#2a1d14;stroke:#ff8a3d}
+    .line{stroke:#4fcf7f}.axis,.tick{stroke:#5d6f8a}.dot{fill:#4fcf7f}.warn{fill:#ff8a3d}.dn{fill:#0c1626}
+    .t,.c{fill:#e8edf5}.s,.k{fill:#a3b1c6}.cm{fill:#8f97ad}.g{fill:#4fcf7f}.o{fill:#ff8a3d}}
+</style>
+<rect class="bg" width="1200" height="260"/>
+<text class="k" x="40" y="44">SIX MONTHS OF TB TREATMENT, ONE RECORD IN SCOLAH COMPASS</text>
+<path class="line" d="M110 120H1090"/>
+<circle class="dot" cx="110" cy="120" r="22"/><text class="dn" x="110" y="126" text-anchor="middle">1</text>
+<text class="t" x="110" y="182" text-anchor="middle">Diagnosed</text><text class="s" x="110" y="208" text-anchor="middle">record opened, linked</text><text class="s" x="110" y="228" text-anchor="middle">to the household</text>
+<circle class="dot" cx="306" cy="120" r="22"/><text class="dn" x="306" y="126" text-anchor="middle">2</text>
+<text class="t" x="306" y="182" text-anchor="middle">Enrolled</text><text class="s" x="306" y="208" text-anchor="middle">in treatment support</text><text class="s" x="306" y="228" text-anchor="middle">and a cash programme</text>
+<circle class="dot" cx="502" cy="120" r="22"/><text class="dn" x="502" y="126" text-anchor="middle">3</text>
+<text class="t" x="502" y="182" text-anchor="middle">Supported</text><text class="s" x="502" y="208" text-anchor="middle">a payment every month,</text><text class="s" x="502" y="228" text-anchor="middle">on a set cycle</text>
+<circle class="dot" cx="698" cy="120" r="22"/><text class="dn" x="698" y="126" text-anchor="middle">4</text>
+<text class="t" x="698" y="182" text-anchor="middle">Followed</text><text class="s" x="698" y="208" text-anchor="middle">visits and reminders</text><text class="s" x="698" y="228" text-anchor="middle">from the health worker</text>
+<circle class="warn" cx="894" cy="120" r="22"/><text class="dn" x="894" y="126" text-anchor="middle">5</text>
+<text class="t" x="894" y="182" text-anchor="middle">Brought back</text><text class="s" x="894" y="208" text-anchor="middle">a missed visit becomes</text><text class="s" x="894" y="228" text-anchor="middle">a case and a home visit</text>
+<circle class="dot" cx="1090" cy="120" r="22"/><text class="dn" x="1090" y="126" text-anchor="middle">6</text>
+<text class="t" x="1090" y="182" text-anchor="middle">Cured</text><text class="s" x="1090" y="208" text-anchor="middle">treatment completed,</text><text class="s" x="1090" y="228" text-anchor="middle">reported to DHIS2</text>
+</svg>

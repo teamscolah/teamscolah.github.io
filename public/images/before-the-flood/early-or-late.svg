@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 475" role="img" aria-label="Timeline comparing help after a flood with being ready before it. After the flood: families are listed after the water rises, a budget is found and approved, and cash arrives a month or more after the peak. Ready before: households are registered by area and the list and budget approved months ahead; at the forecast a warning is sent and cash goes out before the peak; at the peak, families have food and water.">
+<style>
+  .bg{fill:#ffffff}
+  .card{fill:#f4f7fb;stroke:#d5dde8;stroke-width:1.5}
+  .rent{fill:#f6f6f8;stroke:#c9ccd6;stroke-width:1.5}
+  .own{fill:#f1faf4;stroke:#17a04a;stroke-width:1.5}
+  .late{fill:#fff6ef;stroke:#f07316;stroke-width:1.5}
+  .line{stroke:#17a04a;stroke-width:4;fill:none}.axis{stroke:#8a99ad;stroke-width:2}
+  .tick{stroke:#8a99ad;stroke-width:1.5;stroke-dasharray:4 4}
+  .dot{fill:#17a04a}.warn{fill:#f07316}.dn{font:700 17px Inter,system-ui,sans-serif;fill:#ffffff}
+  .t{font:600 18px Inter,system-ui,sans-serif;fill:#132847}.s{font:400 15px Inter,system-ui,sans-serif;fill:#53637a}
+  .c{font:500 16px Inter,system-ui,sans-serif;fill:#132847}.cm{font:500 16px Inter,system-ui,sans-serif;fill:#6b7185}
+  .k{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.08em;fill:#53637a}
+  .g{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;fill:#127a39}
+  .o{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;fill:#c95a0a}
+  @media (prefers-color-scheme: dark){.bg{fill:#0c1626}.card{fill:#132138;stroke:#2a3b57}
+    .rent{fill:#161d2b;stroke:#3a4458}.own{fill:#10261b;stroke:#4fcf7f}.late{fill:#2a1d14;stroke:#ff8a3d}
+    .line{stroke:#4fcf7f}.axis,.tick{stroke:#5d6f8a}.dot{fill:#4fcf7f}.warn{fill:#ff8a3d}.dn{fill:#0c1626}
+    .t,.c{fill:#e8edf5}.s,.k{fill:#a3b1c6}.cm{fill:#8f97ad}.g{fill:#4fcf7f}.o{fill:#ff8a3d}}
+</style>
+<rect class="bg" width="1200" height="475"/>
+<text class="o" x="40" y="70" style="font-size:13px">HELP AFTER THE FLOOD</text>
+<text class="g" x="40" y="250" style="font-size:13px">READY BEFORE THE FLOOD</text>
+<path class="axis" d="M60 420H1160"/>
+<path class="axis" d="M210 412V428"/>
+<text class="k" x="210" y="452" text-anchor="middle">MONTHS BEFORE</text>
+<path class="tick" d="M430 90V420"/>
+<text class="k" x="430" y="452" text-anchor="middle">FORECAST</text>
+<path class="tick" d="M560 90V420"/>
+<text class="k" x="560" y="452" text-anchor="middle">FLOOD PEAK</text>
+<path class="axis" d="M820 412V428"/>
+<text class="k" x="820" y="452" text-anchor="middle">+1 MONTH</text>
+<path class="axis" d="M1060 412V428"/>
+<text class="k" x="1060" y="452" text-anchor="middle">+2 MONTHS</text>
+<rect class="late" x="575" y="95" width="194" height="76" rx="10"/><text class="c" x="672" y="127" text-anchor="middle">Families listed after</text><text class="c" x="672" y="151" text-anchor="middle">the water rises</text>
+<rect class="late" x="781" y="95" width="194" height="76" rx="10"/><text class="c" x="878" y="127" text-anchor="middle">Budget found</text><text class="c" x="878" y="151" text-anchor="middle">and approved</text>
+<rect class="late" x="987" y="95" width="194" height="76" rx="10"/><text class="c" x="1084" y="127" text-anchor="middle">Cash arrives, a month</text><text class="c" x="1084" y="151" text-anchor="middle">or more after the peak</text>
+<rect class="own" x="110" y="275" width="200" height="76" rx="10"/><text class="c" x="210" y="307" text-anchor="middle">Registered by area;</text><text class="c" x="210" y="331" text-anchor="middle">list and budget approved</text>
+<rect class="own" x="330" y="275" width="200" height="76" rx="10"/><text class="c" x="430" y="307" text-anchor="middle">Forecast: warning sent,</text><text class="c" x="430" y="331" text-anchor="middle">cash sent before the peak</text>
+<rect class="own" x="550" y="275" width="200" height="76" rx="10"/><text class="c" x="650" y="307" text-anchor="middle">At the peak, families</text><text class="c" x="650" y="331" text-anchor="middle">have food and water</text>
+</svg>

@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { post, lang = 'en', available = ['en'] } = Astro.props;
-const { title, description, pubDate, updatedDate, heroImage, heroAlt, heroCredit, tags } = post.data;
+const { title, description, pubDate, updatedDate, heroImage, heroAlt, heroCredit, tags, seoDescription, keywords } = post.data;
 const ui = UI[lang];
 const disclaimer = lang === 'en' ? undefined : DISCLAIMER[lang];
 ---
@@ -24,9 +24,17 @@ const disclaimer = lang === 'en' ? undefined : DISCLAIMER[lang];
 <!doctype html>
 <html lang={ui.htmlLang}>
 	<head>
-		<BaseHead title={title} description={description} image={heroImage} article />
+		<BaseHead
+			title={title}
+			description={seoDescription ?? description}
+			image={heroImage}
+			imageAlt={heroAlt}
+			lang={lang}
+			article={{ publishedTime: pubDate, modifiedTime: updatedDate, tags, keywords }}
+		/>
 		{available.length > 1 &&
 			available.map((l) => <link rel="alternate" hreflang={UI[l].htmlLang} href={new URL(postPath(l, post.id), Astro.site)} />)}
+		{available.length > 1 && <link rel="alternate" hreflang="x-default" href={new URL(postPath('en', post.id), Astro.site)} />}
 	</head>
 	<body>
 		<Header lang={lang} />
